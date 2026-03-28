@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>eMATDAAN | Grievances & Complaints</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+        id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary-fixed": "#dae2ff", "tertiary-container": "#024200", "primary-container": "#003380", "on-surface-variant": "#434651", "error": "#ba1a1a", "outline": "#747782", "on-background": "#191c1e", "outline-variant": "#c4c6d3", "secondary": "#a53d00", "on-surface": "#191c1e", "tertiary-fixed": "#8dfc75", "surface-container-high": "#e6e8eb", "on-tertiary-container": "#4cb73a", "surface-tint": "#385ba9", "tertiary": "#012900", "surface-container": "#eceef1", "secondary-container": "#f85f00", "surface-container-low": "#f2f4f7", "surface": "#f7f9fc", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "tertiary-fixed-dim": "#72de5c", "on-primary-container": "#7e9ff2", "primary-fixed-dim": "#b1c5ff", "on-secondary": "#ffffff", "surface-container-highest": "#e0e3e6", "primary": "#001f54", "background": "#f7f9fc", "secondary-fixed": "#ffdbcd", "error-container": "#ffdad6", "on-error-container": "#93000a" }, fontFamily: { "headline": ["Public Sans", "Noto Sans Devanagari"], "body": ["Public Sans", "Noto Sans Devanagari"] }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" } } } }</script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .devanagari {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 0.85em;
+        }
+
+        .sovereign-gradient {
+            background: linear-gradient(135deg, #001f54 0%, #003380 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface">
+    <div
+        class="bg-primary-container text-white py-2 px-8 flex justify-between items-center text-xs font-medium sticky top-0 z-[60]">
+        <div class="flex items-center gap-6"><span
+                class="bg-secondary-container text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">GRIEVANCES</span><span
+                class="text-white/70">File and track your complaints</span></div>
+        <div class="flex items-center gap-4"><button
+                class="flex items-center gap-1 hover:text-on-primary-container"><span
+                    class="material-symbols-outlined text-sm">language</span><span>ENGLISH</span></button></div>
+    </div>
+    <header class="bg-white shadow-lg sticky top-[36px] z-50">
+        <div class="flex justify-between items-center h-[72px] px-8 max-w-full mx-auto">
+            <a href="code.html" class="text-2xl font-bold text-[#003380] flex flex-col leading-none"><span
+                    class="tracking-tight text-xl font-extrabold">eMATDAAN</span><span
+                    class="text-[10px] font-normal uppercase tracking-[0.2em] opacity-70">Rashtriya Digital
+                    Portal</span></a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-slate-600 font-medium hover:text-[#003380]" href="code.html">Home</a><a
+                    class="text-slate-600 font-medium hover:text-[#003380]" href="code-2.html">Register</a>
+                <a class="text-slate-600 font-medium hover:text-[#003380]" href="code-6.html">Cast Vote</a>
+                <a class="text-slate-600 font-medium hover:text-[#003380]" href="code-4.html">Results</a>
+                <a class="text-[#003380] border-b-2 border-[#003380] pb-1 font-semibold"
+                    href="grievances.html">Grievances</a>
+            </nav>
+            <button class="bg-secondary-container text-white px-6 py-2 rounded-full font-bold text-sm shadow-md"
+                onclick="window.location.href='code-3.html'">Voter Login</button>
+        </div>
+    </header>
+
+    <section class="sovereign-gradient text-white py-16">
+        <div class="container mx-auto px-8 text-center">
+            <h1 class="text-4xl lg:text-5xl font-black tracking-tight mb-2">Grievance Portal</h1>
+            <p class="devanagari text-2xl font-bold opacity-80">शिकायत पोर्टल</p>
+            <p class="text-sm text-primary-fixed-dim mt-4">File a complaint or track your existing grievance</p>
+        </div>
+    </section>
+
+    <section class="py-16 container mx-auto px-8">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <!-- Track Ticket -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl p-8 shadow-lg border border-outline-variant/10 mb-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-secondary-container/10 flex items-center justify-center text-secondary-container">
+                            <span class="material-symbols-outlined">search</span></div>
+                        <h3 class="text-lg font-bold">Track Grievance</h3>
+                    </div>
+                    <form onsubmit="return trackGrievance(event)">
+                        <div class="space-y-2 mb-4">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 ml-4">Ticket
+                                ID</label>
+                            <input id="trackInput"
+                                class="w-full bg-surface-container-highest border-none rounded-full px-6 py-3 focus:ring-2 focus:ring-primary/40 font-semibold font-mono uppercase"
+                                placeholder="e.g. GRV-M1234XY" type="text" required />
+                        </div>
+                        <button type="submit"
+                            class="w-full py-3 sovereign-gradient text-white rounded-full font-bold text-sm shadow-lg hover:scale-[1.02] active:scale-95 transition-all">Track
+                            Status</button>
+                    </form>
+                </div>
+
+                <!-- Recent / Common Issues -->
+                <div class="bg-surface-container-low p-6 rounded-xl">
+                    <h4 class="font-bold text-primary text-sm mb-4">Common Complaint Types</h4>
+                    <ul class="space-y-3 text-xs text-on-surface-variant">
+                        <li class="flex items-center gap-2"><span
+                                class="w-2 h-2 rounded-full bg-secondary-container"></span>Name missing from voter list
+                        </li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-2 h-2 rounded-full bg-primary-container"></span>Incorrect details in EPIC</li>
+                        <li class="flex items-center gap-2"><span
+                                class="w-2 h-2 rounded-full bg-error"></span>Booth-level issue / irregularity</li>
+                        <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span>OTP /
+                            login failure</li>
+                        <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-outline"></span>Other
+                            technical issues</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- File Complaint -->
+            <div class="lg:col-span-3">
+                <div class="bg-white rounded-xl p-8 shadow-lg border border-outline-variant/10">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-error-container flex items-center justify-center text-on-error-container">
+                            <span class="material-symbols-outlined">report</span></div>
+                        <div>
+                            <h3 class="text-xl font-bold">File New Grievance</h3>
+                            <p class="text-xs text-on-surface-variant">All complaints are tracked and responded within
+                                15 days</p>
+                        </div>
+                    </div>
+                    <form id="grievanceForm" onsubmit="return handleGrievance(event)">
+                        <div class="space-y-6 mb-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2"><label
+                                        class="block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 ml-4">Full
+                                        Name *</label><input
+                                        class="w-full bg-surface-container-highest border-none rounded-full px-6 py-3 focus:ring-2 focus:ring-primary/40 font-semibold"
+                                        type="text" required /></div>
+                                <div class="space-y-2"><label
+                                        class="block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 ml-4">Email
+                                        Address</label><input
+                                        class="w-full bg-surface-container-highest border-none rounded-full px-6 py-3 focus:ring-2 focus:ring-primary/40 font-semibold"
+                                        type="email" /></div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2"><label
+                                        class="block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 ml-4">Complaint
+                                        Type *</label>
+                                    <select
+                                        class="w-full bg-surface-container-highest border-none rounded-full px-6 py-3 focus:ring-2 focus:ring-primary/40 font-semibold"
+                                        required>
+                                        <option value="">Select Type</option>
+                                        <option>Name missing from voter list</option>
+                                        <option>Incorrect details in EPIC</option>
+                                        <option>Booth-level irregularity</option>
+                                        <option>OTP/Login failure</option>
+                                        <option>Delayed registration</option>
+                                        <option>EVM/VVPAT concern</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-2"><label
+                                        class="block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 ml-4">State
+                                        *</label>
+                                    <select
+                                        class="w-full bg-surface-container-highest border-none rounded-full px-6 py-3 focus:ring-2 focus:ring-primary/40 font-semibold"
+                                        required>
+                                        <option value="">Select State</option>
+                                        <option>Andhra Pradesh</option>
+                                        <option>Bihar</option>
+                                        <option>Delhi</option>
+                                        <option>Gujarat</option>
+                                        <option>Karnataka</option>
+                                        <option>Kerala</option>
+                                        <option>Madhya Pradesh</option>
+                                        <option>Maharashtra</option>
+                                        <option>Rajasthan</option>
+                                        <option>Tamil Nadu</option>
+                                        <option>Uttar Pradesh</option>
+                                        <option>West Bengal</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="space-y-2"><label
+                                    class="block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 ml-4">Description
+                                    *</label>
+                                <textarea
+                                    class="w-full bg-surface-container-highest border-none rounded-xl px-6 py-4 focus:ring-2 focus:ring-primary/40 font-semibold min-h-[120px]"
+                                    placeholder="Describe your issue in detail..." required></textarea>
+                            </div>
+                            <div class="space-y-2"><label
+                                    class="block text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 ml-4">Attach
+                                    Evidence (Optional)</label>
+                                <div class="border-2 border-dashed border-outline-variant rounded-xl p-6 text-center">
+                                    <span
+                                        class="material-symbols-outlined text-outline text-3xl mb-2">cloud_upload</span>
+                                    <p class="text-xs text-on-surface-variant">Drop files here or click to
+                                        upload<br /><span class="text-[10px] text-outline">PDF, JPG, PNG — Max
+                                            5MB</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-4 sovereign-gradient text-white rounded-full font-bold text-lg shadow-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined">send</span> Submit Grievance
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#1A1A2E] text-white">
+        <div class="h-1.5 w-full flex">
+            <div class="w-1/3 bg-secondary"></div>
+            <div class="w-1/3 bg-white"></div>
+            <div class="w-1/3 bg-tertiary-fixed-dim"></div>
+        </div>
+        <div class="w-full py-12 px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-xs text-slate-500">© 2025 Election Commission of India. All Rights Reserved.</div>
+            <div class="flex gap-8 text-xs text-slate-400"><a class="hover:text-white"
+                    href="privacy-policy.html">Privacy Policy</a><a class="hover:text-white"
+                    href="terms.html">Terms</a><a class="hover:text-white" href="accessibility.html">Accessibility</a><a
+                    class="hover:text-white" href="contact.html">Contact</a></div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script>
+        function trackGrievance(e) { e.preventDefault(); const id = document.getElementById('trackInput').value.trim(); if (!id) { showToast('Please enter a ticket ID', 'error'); return false; } showToast('Searching for ticket ' + id + '...', 'info'); return false; }
+        function handleGrievance(e) { e.preventDefault(); showToast('Grievance submitted! You will receive a ticket ID shortly.', 'success'); document.getElementById('grievanceForm').reset(); return false; }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>eMATDAAN | Official Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- FIX 3: Removed duplicate Material Symbols import -->
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        .devanagari {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .sovereign-gradient {
+            background: linear-gradient(135deg, #001f54 0%, #003380 100%);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "tertiary-fixed-dim": "#72de5c",
+                /* FIX 1: Changed secondary from deep red to a softer accessible value */
+                "secondary": "#a53d00",
+                "on-secondary-container": "#4e1800",
+                "on-secondary-fixed": "#360f00",
+                "primary": "#001f54",
+                "secondary-fixed": "#ffdbcd",
+                "inverse-surface": "#2d3133",
+                "on-secondary-fixed-variant": "#7e2c00",
+                "error-container": "#ffdad6",
+                "surface-container-high": "#e6e8eb",
+                "on-primary-fixed": "#001946",
+                "primary-fixed": "#dae2ff",
+                "on-primary-container": "#7e9ff2",
+                "on-surface": "#191c1e",
+                "on-primary-fixed-variant": "#1b4390",
+                "on-tertiary-container": "#4cb73a",
+                "surface-container-low": "#f2f4f7",
+                "on-tertiary-fixed-variant": "#035300",
+                "outline-variant": "#c4c6d3",
+                "surface-variant": "#e0e3e6",
+                "tertiary": "#012900",
+                "tertiary-container": "#024200",
+                "surface": "#f7f9fc",
+                "on-tertiary": "#ffffff",
+                "inverse-on-surface": "#eff1f4",
+                /* FIX 1 (KEY FIX): Changed from #f85f00 (vivid orange) to a muted amber */
+                /* This was the main cause of the salmon/red wash across the whole page */
+                "secondary-container": "#e07b39",
+                "surface-dim": "#d8dadd",
+                "surface-tint": "#385ba9",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed": "#8dfc75",
+                "surface-container-highest": "#e0e3e6",
+                "inverse-primary": "#b1c5ff",
+                "primary-container": "#003380",
+                "on-surface-variant": "#434651",
+                "secondary-fixed-dim": "#ffb597",
+                "surface-bright": "#f7f9fc",
+                "on-primary": "#ffffff",
+                "error": "#ba1a1a",
+                "on-background": "#191c1e",
+                "on-error": "#ffffff",
+                "primary-fixed-dim": "#b1c5ff",
+                "outline": "#747782",
+                "on-tertiary-fixed": "#012200",
+                "surface-container": "#eceef1",
+                "background": "#f7f9fc",
+                /* FIX 2: Added a dedicated warning color so alerts don't use orange */
+                "warning": "#b45309",
+                "warning-container": "#fef3c7",
+              },
+              fontFamily: {
+                "headline": ["Public Sans"],
+                "body": ["Public Sans"],
+                "label": ["Public Sans"]
+              },
+              borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary">
+<script src="auth.js"></script>
+<!-- LOGIN OVERLAY -->
+<div class="hidden fixed inset-0 z-[100] sovereign-gradient flex items-center justify-center p-6" id="login-screen">
+<div class="max-w-md w-full bg-surface-container-lowest rounded-xl shadow-2xl overflow-hidden">
+<div class="p-8 text-center space-y-4">
+<div class="flex justify-center mb-6">
+<img alt="Ashoka Emblem" class="h-24 w-auto invert brightness-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHf16nRBSO2TkN6SK-jo11AMC7bLnHIzBwnq7UsiS_iAqpSjbXKKphNAvkaFA2ei7PpdfcOp317rJkJCUPwBogzO0ErrgjmbPLApdB9aJ7FA3NE2iRVSPYXK-TWs07-iuku3MCAS8rzgb8YXpcTa4ZmLSzHZZinhcWKYKZlc3FXL8IwWIksvpgNrfaOrO7hwcR1nTImYPc3rUocIVKp3uGRJAuzjOvI43DJZR2Jwqbd04U8Jb1qOmwH5kAjV0z_FHFxZVvG1wEyQw"/>
+</div>
+<h1 class="text-2xl font-extrabold tracking-tight text-primary">Restricted Access</h1>
+<h2 class="text-xl devanagari font-bold text-primary">प्रतिबंधित पहुंच</h2>
+<p class="text-sm text-on-surface-variant">Election Commission of India | Official Admin Portal</p>
+<!-- FIX 4: Added onsubmit="return false" to prevent page reload on Enter -->
+<form class="mt-8 space-y-4 text-left" onsubmit="return false">
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">badge</span> Officer ID
+</label>
+<input class="w-full bg-surface-container-highest border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary/40" placeholder="ECI-XXXX-XXXX" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">lock</span> Password
+</label>
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary/40" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline" type="button"><span class="material-symbols-outlined">visibility</span></button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">timer</span> 6-Digit TOTP Code
+</label>
+<div class="flex gap-2">
+<input class="w-full bg-surface-container-highest border-none rounded-lg p-3 text-sm tracking-[0.5em] text-center font-mono focus:ring-2 focus:ring-primary/40" maxlength="6" placeholder="000000" type="text"/>
+<div class="w-12 flex items-center justify-center">
+<div class="w-8 h-8 rounded-full border-4 border-primary/20 border-t-primary animate-spin"></div>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-full font-bold shadow-lg hover:shadow-primary/30 transition-all scale-98 active:scale-95 sovereign-gradient" type="button">
+Login as Election Official
+</button>
+</form>
+</div>
+<div class="bg-error-container p-4">
+<p class="text-[10px] text-on-error-container text-center font-bold uppercase leading-tight tracking-tighter">
+Unauthorized access is a criminal offense under IT Act 2000 §66. All sessions are logged by IP and hardware ID.
+</p>
+</div>
+</div>
+</div>
+<!-- MAIN DASHBOARD SHELL -->
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 border-r-0 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col py-6 px-4 z-50">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary filled-icon">how_to_vote</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-blue-900 dark:text-blue-100">eMATDAAN</h1>
+<p class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant">Official Admin Portal</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-blue-900 dark:text-blue-400 rounded-full shadow-sm transition-all font-public-sans tracking-tight text-sm font-semibold" href="#overview">
+<span class="material-symbols-outlined">dashboard</span> Overview
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm font-semibold hover:bg-slate-200/50" href="#phase-timeline">
+<span class="material-symbols-outlined">event_seat</span> Election Management
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm font-semibold hover:bg-slate-200/50" href="#verification-queue">
+<span class="material-symbols-outlined">how_to_reg</span> Voter Management
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm font-semibold hover:bg-slate-200/50" href="#turnout-chart">
+<span class="material-symbols-outlined">sensors</span> Live Monitoring
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm font-semibold hover:bg-slate-200/50" href="#audit-log">
+<span class="material-symbols-outlined">security</span> Security & Audit
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm font-semibold hover:bg-slate-200/50" href="#constituency-pulse">
+<span class="material-symbols-outlined">analytics</span> Reports
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm font-semibold hover:bg-slate-200/50" href="#infrastructure">
+<span class="material-symbols-outlined">settings</span> System
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm font-semibold hover:bg-slate-200/50" href="#new-candidate">
+<span class="material-symbols-outlined">person_add</span> New Candidate
+</a>
+</nav>
+<div class="mt-auto space-y-4">
+<div class="bg-surface-container-high p-4 rounded-xl">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Chief Election Commissioner Avatar" class="w-10 h-10 rounded-full border-2 border-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHsTgYih0fDiEOMp858E7P1H9rlw1Cuuudw5OVaM29lMcGeisqu_07xVmSFkx_eQSZcLbsq9sCkCs_mpDIx-SxOxhdJAcs6f_mPWdp75b5OqMXVHIaAIk09u7pehY2NLTSZR64ovT6q3kCxNp-GY0HYFlketo268QmZwrEk8oo90vrw6DelrclOtVoHAJniishJ-u0qyIl_3dVKyC6BobjMqIOSJ0tNO9EOUOF4ztb6qrP8JQbkW60kMdMCQgRc1OFXZ4xIvgzmzI"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate">Shri. Rajesh Kumar</p>
+<span class="bg-error text-[8px] text-white px-1.5 py-0.5 rounded font-black">CHIEF_ECI</span>
+</div>
+</div>
+</div>
+<button onclick="eMATDAAN_AUTH.secureLogout()" class="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold uppercase tracking-widest text-primary-container border-2 border-primary-container rounded-full hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-sm">logout</span> Secure Logout
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-white/80 backdrop-blur-md flex justify-between items-center px-8 border-b border-slate-100 shadow-sm">
+<div class="flex items-center gap-4">
+<nav class="flex items-center gap-6">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Election Management System</span>
+<div class="h-4 w-px bg-slate-200"></div>
+<a class="text-slate-500 hover:text-blue-700 text-sm font-medium" href="#phase-timeline">Directives</a>
+<a class="text-slate-500 hover:text-blue-700 text-sm font-medium" href="#alerts">Notifications</a>
+<a class="text-slate-500 hover:text-blue-700 text-sm font-medium" href="#audit-log">Audit Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-tertiary-container/10 text-on-tertiary-container rounded-full text-[10px] font-black uppercase tracking-widest">
+<span class="w-2 h-2 bg-on-tertiary-container rounded-full animate-pulse"></span>
+System Status: Secure
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content Canvas -->
+<div class="pt-24 px-8 pb-12 space-y-8">
+<!-- Page Title -->
+<div class="flex justify-between items-end">
+<div id="overview">
+<h2 class="text-3xl font-extrabold tracking-tight text-primary">Overview | <span class="devanagari">अवलोकन</span></h2>
+<p class="text-on-surface-variant text-sm mt-1">General Elections 2025 Central Command Dashboard</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-highest rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">file_download</span> Export Daily Report
+</button>
+<button class="px-4 py-2 sovereign-gradient text-on-primary rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-[16px]">add</span> New Directive
+</button>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+<div class="bg-white p-6 rounded-xl shadow-sm space-y-2 border border-slate-100">
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Total Voters</p>
+<h3 class="text-2xl font-black text-primary">968.4M</h3>
+<div class="flex items-center gap-1 text-on-tertiary-container text-xs font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> +2.4% vs 2019
+</div>
+</div>
+<!-- FIX: Replaced bg-surface-container-lowest with bg-white and used a clean left border -->
+<div class="bg-white p-6 rounded-xl shadow-sm space-y-2 border border-slate-100 border-l-4 border-l-amber-500">
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Votes Cast Today</p>
+<h3 class="text-2xl font-black text-primary">12.2M</h3>
+<div class="flex items-center gap-1 text-on-tertiary-container text-xs font-bold">
+<span class="material-symbols-outlined text-sm">verified</span> Phase 3 Live
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-sm space-y-2 border border-slate-100">
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Pending Reg</p>
+<h3 class="text-2xl font-black text-primary">184,210</h3>
+<div class="flex items-center gap-1 text-secondary text-xs font-bold">
+<span class="material-symbols-outlined text-sm">pending_actions</span> -12% backlog
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-sm space-y-2 border border-slate-100">
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Active Alerts</p>
+<h3 class="text-2xl font-black text-error">14</h3>
+<div class="flex items-center gap-1 text-error text-xs font-bold">
+<span class="material-symbols-outlined text-sm">warning</span> 2 High Priority
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-sm space-y-2 border border-slate-100">
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">System Uptime</p>
+<h3 class="text-2xl font-black text-on-tertiary-container">99.998%</h3>
+<div class="flex items-center gap-1 text-on-tertiary-container text-xs font-bold">
+<span class="material-symbols-outlined text-sm">check_circle</span> All Nodes Green
+</div>
+</div>
+</div>
+<!-- Phase Status Board -->
+<div id="phase-timeline" class="bg-primary p-8 rounded-xl text-on-primary">
+<div class="flex justify-between items-center mb-10">
+<h4 class="text-lg font-bold">General Election Phase Timeline</h4>
+<button class="bg-secondary-container text-white px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest shadow-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-sm filled-icon">lock_open</span> Open Phase 4 Voting Window
+</button>
+</div>
+<div class="relative flex justify-between">
+<div class="absolute top-4 left-0 right-0 h-0.5 bg-on-primary/20 z-0"></div>
+<div class="relative z-10 flex flex-col items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-white filled-icon">check</span>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold uppercase">Phase 1</p>
+<p class="text-[9px] text-on-primary/60">Completed</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-white filled-icon">check</span>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold uppercase">Phase 2</p>
+<p class="text-[9px] text-on-primary/60">Completed</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container border-4 border-primary flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-md text-white">how_to_vote</span>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-black uppercase text-secondary-container">Phase 3</p>
+<p class="text-[9px] font-bold">Active Now</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-on-primary/20 flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-on-primary/40"></span>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold uppercase text-on-primary/40">Phase 4</p>
+<p class="text-[9px] text-on-primary/30">Upcoming</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-on-primary/20 flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-on-primary/40"></span>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold uppercase text-on-primary/40">Phase 5</p>
+<p class="text-[9px] text-on-primary/30">Upcoming</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-on-primary/20 flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-on-primary/40"></span>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold uppercase text-on-primary/40">Phase 6</p>
+<p class="text-[9px] text-on-primary/30">Upcoming</p>
+</div>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-on-primary/20 flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-on-primary/40"></span>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold uppercase text-on-primary/40">Phase 7</p>
+<p class="text-[9px] text-on-primary/30">Upcoming</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 60/40 Split -->
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-8">
+<div id="turnout-chart" class="lg:col-span-6 bg-white p-8 rounded-xl shadow-sm border border-slate-100">
+<div class="flex justify-between items-center mb-8">
+<h4 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">analytics</span> Real-time Voter Turnout (%)
+</h4>
+<div class="flex gap-4">
+<div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span><span class="text-[10px] font-bold">2025</span></div>
+<div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span><span class="text-[10px] font-bold">2019</span></div>
+<div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-outline"></span><span class="text-[10px] font-bold">2014</span></div>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 px-2">
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full bg-surface-container flex flex-col-reverse h-48 rounded-t-sm">
+<div class="w-full bg-primary h-[85%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[8px] px-1 rounded opacity-0 group-hover:opacity-100">85%</div>
+</div>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Urban</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full bg-surface-container flex flex-col-reverse h-48 rounded-t-sm relative">
+<div class="w-full bg-primary h-[92%] rounded-t-sm relative group z-10"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Rural</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full bg-surface-container flex flex-col-reverse h-48 rounded-t-sm relative">
+<div class="w-full bg-primary h-[78%] rounded-t-sm relative group z-10"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Metro</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full bg-surface-container flex flex-col-reverse h-48 rounded-t-sm relative">
+<div class="w-full bg-primary h-[95%] rounded-t-sm relative group z-10"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Tribal</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full bg-surface-container flex flex-col-reverse h-48 rounded-t-sm relative">
+<div class="w-full bg-primary h-[88%] rounded-t-sm relative group z-10"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Border</span>
+</div>
+</div>
+</div>
+<!-- Active Alerts Panel -->
+<!-- FIX 2: Replaced orange-tinted warning bg with proper amber/yellow warning colors -->
+<div id="alerts" class="lg:col-span-4 bg-white p-8 rounded-xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-error">campaign</span> Active Alerts
+</h4>
+<span class="text-[10px] font-black bg-error-container text-on-error-container px-2 py-0.5 rounded">14 NEW</span>
+</div>
+<div class="space-y-3 overflow-y-auto max-h-64 pr-2">
+<div class="p-3 bg-red-50 border-l-4 border-error rounded-lg flex gap-3">
+<span class="material-symbols-outlined text-error text-lg">dangerous</span>
+<div>
+<p class="text-xs font-bold text-on-surface">Voter Congestion: Booth #442, Varanasi</p>
+<p class="text-[10px] text-on-surface-variant mt-0.5">Wait time exceeded 120 mins. Deploy reserve officials.</p>
+<p class="text-[9px] font-bold uppercase mt-1 text-error">2 mins ago • CRITICAL</p>
+</div>
+</div>
+<!-- FIX: Changed from bg-secondary-container/10 (orange) to bg-amber-50 (proper warning) -->
+<div class="p-3 bg-amber-50 border-l-4 border-amber-500 rounded-lg flex gap-3">
+<span class="material-symbols-outlined text-amber-600 text-lg">warning</span>
+<div>
+<p class="text-xs font-bold text-on-surface">Power Failure: Booth #12, Munnar</p>
+<p class="text-[10px] text-on-surface-variant mt-0.5">UPS active. Technician dispatched for grid repair.</p>
+<p class="text-[9px] font-bold uppercase mt-1 text-amber-600">14 mins ago • WARNING</p>
+</div>
+</div>
+<div class="p-3 bg-surface-container-high border-l-4 border-outline rounded-lg flex gap-3 opacity-60">
+<span class="material-symbols-outlined text-outline text-lg">info</span>
+<div>
+<p class="text-xs font-bold text-on-surface">Daily Backup Completed</p>
+<p class="text-[10px] text-on-surface-variant mt-0.5">Archive Node-Delta-7 verified.</p>
+<p class="text-[9px] font-bold uppercase mt-1 text-outline">45 mins ago • INFO</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-auto py-2 text-xs font-bold text-primary hover:bg-surface-container-low transition-colors rounded-lg">View All Incident Logs</button>
+</div>
+</div>
+<!-- 3 Columns Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div id="constituency-pulse" class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+<h4 class="text-xs font-black uppercase tracking-widest text-on-surface-variant mb-4">Constituency Pulse</h4>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="border-b border-surface-container-high">
+<tr>
+<th class="py-3 text-[10px] font-bold uppercase text-outline">Name</th>
+<th class="py-3 text-[10px] font-bold uppercase text-outline">Status</th>
+<th class="py-3 text-[10px] font-bold uppercase text-outline text-right">Turnout</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<tr>
+<td class="py-3 text-xs font-bold">Lucknow Central</td>
+<td class="py-3"><span class="px-2 py-0.5 bg-green-50 text-green-700 text-[9px] font-black rounded">SMOOTH</span></td>
+<td class="py-3 text-xs font-mono text-right">62.4%</td>
+</tr>
+<tr>
+<td class="py-3 text-xs font-bold">Amethi</td>
+<td class="py-3"><span class="px-2 py-0.5 bg-amber-50 text-amber-700 text-[9px] font-black rounded">CROWDED</span></td>
+<td class="py-3 text-xs font-mono text-right">58.1%</td>
+</tr>
+<tr>
+<td class="py-3 text-xs font-bold">Patna Sahib</td>
+<td class="py-3"><span class="px-2 py-0.5 bg-green-50 text-green-700 text-[9px] font-black rounded">SMOOTH</span></td>
+<td class="py-3 text-xs font-mono text-right">44.8%</td>
+</tr>
+<tr>
+<td class="py-3 text-xs font-bold">Wayanad</td>
+<td class="py-3"><span class="px-2 py-0.5 bg-green-50 text-green-700 text-[9px] font-black rounded">SMOOTH</span></td>
+<td class="py-3 text-xs font-mono text-right">72.9%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="verification-queue" class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+<h4 class="text-xs font-black uppercase tracking-widest text-on-surface-variant mb-4">Verification Queue</h4>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container-low rounded-xl flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container-highest rounded-full flex items-center justify-center font-bold text-xs text-primary">AA</div>
+<div>
+<p class="text-xs font-bold">Amitabh A.</p>
+<p class="text-[10px] text-on-surface-variant">Mumbai North • Age: 24</p>
+</div>
+</div>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded-full bg-on-tertiary-container text-white flex items-center justify-center hover:scale-110 transition-transform"><span class="material-symbols-outlined text-sm">check</span></button>
+<button class="w-8 h-8 rounded-full bg-error text-white flex items-center justify-center hover:scale-110 transition-transform"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container-highest rounded-full flex items-center justify-center font-bold text-xs text-primary">RK</div>
+<div>
+<p class="text-xs font-bold">Riya Kumari</p>
+<p class="text-[10px] text-on-surface-variant">Patna • Age: 19</p>
+</div>
+</div>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded-full bg-on-tertiary-container text-white flex items-center justify-center hover:scale-110 transition-transform"><span class="material-symbols-outlined text-sm">check</span></button>
+<button class="w-8 h-8 rounded-full bg-error text-white flex items-center justify-center hover:scale-110 transition-transform"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+</div>
+<button class="w-full py-2 bg-surface-container-highest rounded-lg text-xs font-bold text-on-surface-variant hover:bg-slate-200">Process 1,240 more...</button>
+</div>
+</div>
+<div id="infrastructure" class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+<h4 class="text-xs font-black uppercase tracking-widest text-on-surface-variant mb-4">Internal Infrastructure</h4>
+<div class="space-y-4">
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-[10px] font-bold">
+<span>Voter DB Cluster</span>
+<span class="text-on-tertiary-container">HEALTHY (12ms)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-[92%] h-full bg-on-tertiary-container"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-[10px] font-bold">
+<span>Authentication API</span>
+<span class="text-on-tertiary-container">STABLE</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-[88%] h-full bg-on-tertiary-container"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-[10px] font-bold">
+<span>Load Balancer Traffic</span>
+<!-- FIX: Changed from text-secondary-container (orange) to text-amber-600 for warning -->
+<span class="text-amber-600">HEAVY LOAD</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-[65%] h-full bg-amber-500"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center text-[10px] font-bold">
+<span>CDN Edge (North India)</span>
+<span class="text-on-tertiary-container">HEALTHY</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-[98%] h-full bg-on-tertiary-container"></div>
+</div>
+</div>
+<div class="space-y-1.5 pt-2">
+<div class="p-2 bg-primary/5 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-md">shield_lock</span>
+<span class="text-[10px] font-medium text-primary">Encryption: AES-256-GCM Active</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Audit Log -->
+<div id="audit-log" class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+<div class="p-6 border-b border-surface-container-high flex justify-between items-center">
+<h4 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">history_edu</span> Recent Audit Logs
+</h4>
+<button class="text-xs font-bold text-primary px-3 py-1 hover:bg-primary/5 rounded">Full Log History</button>
+</div>
+<div class="p-2">
+<table class="w-full text-left font-mono text-[10px]">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="p-3">TIMESTAMP</th>
+<th class="p-3">OFFICER_ID</th>
+<th class="p-3">ACTION</th>
+<th class="p-3">IP_ENDPOINT</th>
+<th class="p-3">STATUS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<tr class="hover:bg-surface-container-high/30">
+<td class="p-3 text-on-surface-variant">2025-05-14T10:22:41Z</td>
+<td class="p-3 font-bold">OFF_LKO_441</td>
+<td class="p-3">VOTER_ROLL_ACCESS_PARTIAL</td>
+<td class="p-3">10.14.221.84</td>
+<td class="p-3 text-on-tertiary-container">SUCCESS</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30">
+<td class="p-3 text-on-surface-variant">2025-05-14T10:21:05Z</td>
+<td class="p-3 font-bold">OFF_DEL_001</td>
+<td class="p-3">PHASE_WINDOW_RECONFIG</td>
+<td class="p-3">10.14.0.12</td>
+<td class="p-3 text-on-tertiary-container">SUCCESS</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30">
+<td class="p-3 text-on-surface-variant">2025-05-14T10:19:58Z</td>
+<td class="p-3 font-bold">SYS_AUTO_DAEMON</td>
+<td class="p-3">HEARTBEAT_CHECK_NODES</td>
+<td class="p-3">LOCAL_BACKBONE</td>
+<td class="p-3 text-on-tertiary-container">SUCCESS</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- New Candidate Entry Section -->
+<div id="new-candidate" class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+<div class="p-6 border-b border-surface-container-high">
+<div class="flex justify-between items-center">
+<h4 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">person_add</span> New Candidate Entry <span class="devanagari text-on-surface-variant font-normal text-sm">| नया उम्मीदवार पंजीकरण</span>
+</h4>
+<span class="bg-primary-fixed text-primary text-[10px] font-black px-2 py-0.5 rounded uppercase">Admin Directive</span>
+</div>
+</div>
+<form id="new-candidate-form" class="p-6 space-y-6" onsubmit="return false;">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">Candidate Name (English) <span class="text-error">*</span></label>
+<input id="nc-name-en" class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 font-semibold" placeholder="Full legal name" type="text" required />
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">उम्मीदवार का नाम (हिंदी)</label>
+<input id="nc-name-hi" class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 font-semibold" placeholder="पूरा नाम" type="text" />
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">Political Party <span class="text-error">*</span></label>
+<select id="nc-party" class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 font-bold" required>
+<option value="">Select Party</option>
+<option>Bharatiya Janata Party (BJP)</option>
+<option>Indian National Congress (INC)</option>
+<option>Aam Aadmi Party (AAP)</option>
+<option>Bahujan Samaj Party (BSP)</option>
+<option>All India Trinamool Congress (AITC)</option>
+<option>Dravida Munnetra Kazhagam (DMK)</option>
+<option>Samajwadi Party (SP)</option>
+<option>Rashtriya Janata Dal (RJD)</option>
+<option>Independent</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">State <span class="text-error">*</span></label>
+<select id="nc-state" class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 font-bold" required>
+<option value="">Select State</option>
+<option>Andhra Pradesh</option><option>Bihar</option><option>Delhi</option><option>Gujarat</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Punjab</option><option>Rajasthan</option><option>Tamil Nadu</option><option>Telangana</option><option>Uttar Pradesh</option><option>West Bengal</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">Constituency Name <span class="text-error">*</span></label>
+<input id="nc-constituency" class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 font-semibold" placeholder="e.g. New Delhi — PC #19" type="text" required />
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">निर्वाचन Type <span class="text-error">*</span></label>
+<div class="flex gap-3" id="nc-type-toggle">
+<button type="button" class="nc-type-btn flex-1 py-3 rounded-lg font-bold text-xs uppercase tracking-widest transition-all bg-primary text-white" data-value="Lok Sabha" onclick="selectNcType(this)">Lok Sabha</button>
+<button type="button" class="nc-type-btn flex-1 py-3 rounded-lg font-bold text-xs uppercase tracking-widest transition-all bg-surface-container-highest text-slate-600 hover:bg-slate-200" data-value="Vidhan Sabha" onclick="selectNcType(this)">Vidhan Sabha</button>
+</div>
+</div>
+</div>
+<!-- Auto-set Phase -->
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">event</span>
+<div>
+<p class="text-xs font-bold text-primary">General Election Phase</p>
+<p class="text-[10px] text-on-surface-variant">Auto-set from active Phase Timeline</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-secondary-container text-white text-[10px] font-black px-3 py-1 rounded-full">Phase 3 — Active</span>
+<select id="nc-phase" class="bg-surface-container-highest border-none rounded-lg px-3 py-2 text-xs font-bold focus:ring-2 focus:ring-primary/40">
+<option selected>Phase 3 (Current)</option>
+<option>Phase 4 (Upcoming)</option>
+<option>Phase 5 (Upcoming)</option>
+<option>Phase 6 (Upcoming)</option>
+<option>Phase 7 (Upcoming)</option>
+</select>
+</div>
+</div>
+<div class="flex justify-end gap-4 pt-4 border-t border-surface-container-high">
+<button type="button" onclick="document.getElementById('new-candidate-form').reset()" class="px-8 py-3 rounded-full border-2 border-slate-200 text-slate-500 font-bold text-xs uppercase tracking-widest hover:bg-slate-50 transition-all">Clear Form</button>
+<button type="button" onclick="submitNewCandidate()" class="px-10 py-3 rounded-full sovereign-gradient text-white font-bold text-xs uppercase tracking-widest shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">save</span> Register Candidate
+</button>
+</div>
+</form>
+</div>
+<!-- Toast Notification -->
+<div id="admin-toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-primary text-white px-8 py-4 rounded-full shadow-2xl flex items-center gap-3 z-[200] transition-all opacity-0 translate-y-10 pointer-events-none">
+<span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">check_circle</span>
+<span class="font-bold text-sm" id="toast-message">Candidate registered successfully!</span>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating FAB -->
+<div class="fixed bottom-8 right-8 z-[60]">
+<button class="h-16 w-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center sovereign-gradient hover:scale-110 active:scale-95 transition-all group">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-12 transition-transform">security</span>
+<div class="absolute right-20 bg-primary text-white text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+Emergency Command Hub
+</div>
+</button>
+</div>
+<script>
+    let selectedNcType = 'Lok Sabha';
+    function selectNcType(btn) {
+        document.querySelectorAll('.nc-type-btn').forEach(b => {
+            b.classList.remove('bg-primary', 'text-white');
+            b.classList.add('bg-surface-container-highest', 'text-slate-600');
+        });
+        btn.classList.remove('bg-surface-container-highest', 'text-slate-600');
+        btn.classList.add('bg-primary', 'text-white');
+        selectedNcType = btn.dataset.value;
+    }
+
+    function submitNewCandidate() {
+        const name = document.getElementById('nc-name-en').value.trim();
+        const party = document.getElementById('nc-party').value;
+        const state = document.getElementById('nc-state').value;
+        const constituency = document.getElementById('nc-constituency').value.trim();
+
+        if (!name || !party || !state || !constituency) {
+            showToast('Please fill all required fields', true);
+            return;
+        }
+
+        // Show success toast
+        showToast(`Candidate "${name}" registered for ${selectedNcType} — ${constituency}`);
+        document.getElementById('new-candidate-form').reset();
+        // Re-apply default toggle
+        document.querySelectorAll('.nc-type-btn').forEach(b => {
+            b.classList.remove('bg-primary', 'text-white');
+            b.classList.add('bg-surface-container-highest', 'text-slate-600');
+        });
+        document.querySelector('.nc-type-btn[data-value="Lok Sabha"]').classList.remove('bg-surface-container-highest', 'text-slate-600');
+        document.querySelector('.nc-type-btn[data-value="Lok Sabha"]').classList.add('bg-primary', 'text-white');
+        selectedNcType = 'Lok Sabha';
+    }
+
+    function showToast(msg, isError) {
+        const toast = document.getElementById('admin-toast');
+        document.getElementById('toast-message').textContent = msg;
+        if (isError) {
+            toast.classList.remove('bg-primary');
+            toast.classList.add('bg-error');
+        } else {
+            toast.classList.remove('bg-error');
+            toast.classList.add('bg-primary');
+        }
+        toast.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+            toast.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3500);
+    }
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+</body></html>

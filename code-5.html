@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>eMATDAAN | Help Centre &amp; FAQ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Public_Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .sovereign-gradient {
+      background: linear-gradient(135deg, #001f54 0%, #003380 100%);
+    }
+
+    .india-tricolor-top {
+      border-top: 4px solid #FF6200;
+    }
+
+    .india-tricolor-bottom {
+      border-bottom: 4px solid #138808;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(100%);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .marquee-text {
+      animation: marquee 20s linear infinite;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-error-container": "#93000a",
+            "on-background": "#191c1e",
+            "inverse-primary": "#b1c5ff",
+            "inverse-surface": "#2d3133",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#747782",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6d3",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#4e1800",
+            "on-primary-fixed": "#001946",
+            "on-primary-fixed-variant": "#1b4390",
+            "on-error": "#ffffff",
+            "background": "#f7f9fc",
+            "on-tertiary-container": "#4cb73a",
+            "secondary-fixed-dim": "#ffb597",
+            "secondary": "#a53d00",
+            "tertiary-fixed-dim": "#72de5c",
+            "on-secondary-fixed-variant": "#7e2c00",
+            "tertiary-container": "#024200",
+            "surface-tint": "#385ba9",
+            "surface-bright": "#f7f9fc",
+            "error": "#ba1a1a",
+            "surface-container-high": "#e6e8eb",
+            "surface": "#f7f9fc",
+            "primary-fixed": "#dae2ff",
+            "tertiary": "#012900",
+            "on-tertiary-fixed-variant": "#035300",
+            "surface-dim": "#d8dadd",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#434651",
+            "surface-container-low": "#f2f4f7",
+            "primary": "#001f54",
+            "on-secondary-fixed": "#360f00",
+            "secondary-container": "#f85f00",
+            "surface-variant": "#e0e3e6",
+            "primary-fixed-dim": "#b1c5ff",
+            "primary-container": "#003380",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#7e9ff2",
+            "surface-container-highest": "#e0e3e6",
+            "surface-container": "#eceef1",
+            "tertiary-fixed": "#8dfc75",
+            "inverse-on-surface": "#eff1f4",
+            "secondary-fixed": "#ffdbcd",
+            "on-tertiary-fixed": "#012200"
+          },
+          fontFamily: {
+            "headline": ["Public Sans"],
+            "body": ["Public Sans"],
+            "label": ["Public Sans"]
+          },
+          borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="bg-background text-on-background antialiased overflow-x-hidden">
+  <!-- Top Utility Bar (Marquee + Controls) -->
+  <div
+    class="bg-primary text-white py-2 px-6 overflow-hidden whitespace-nowrap border-b border-primary-container z-[60] relative">
+    <div class="flex items-center justify-between gap-8">
+      <div class="flex-1 overflow-hidden">
+        <p class="marquee-text inline-block text-xs font-medium uppercase tracking-widest">
+          Important Update: Voter registration for General Elections 2025 is now live. Please link your Aadhaar with
+          EPIC for seamless authentication. | महत्वपूर्ण सूचना: सामान्य चुनाव 2025 के लिए मतदाता पंजीकरण अब शुरू हो गया
+          है।
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-bold shrink-0">
+        <span class="flex items-center gap-1 cursor-pointer hover:text-on-primary-container transition-colors"><span
+            class="material-symbols-outlined text-sm">visibility</span> A+</span>
+        <span class="flex items-center gap-1 cursor-pointer hover:text-on-primary-container transition-colors"><span
+            class="material-symbols-outlined text-sm">language</span> HINDI / ENGLISH</span>
+      </div>
+    </div>
+  </div>
+  <!-- TopAppBar Navigation -->
+  <header
+    class="fixed top-12 w-full flex justify-between items-center px-6 py-4 max-w-screen-2xl mx-auto bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none z-50 left-1/2 -translate-x-1/2">
+    <div class="flex items-center gap-4">
+      <a href="code.html" class="flex flex-col">
+        <span class="text-xl font-black text-blue-900 dark:text-blue-500 tracking-tighter">eMATDAAN | ई-मतदान</span>
+        <span class="text-[10px] font-bold text-secondary uppercase tracking-[0.2em]">Election Commission of
+          India</span>
+      </a>
+    </div>
+    <nav class="hidden md:flex items-center gap-8 font-['Public_Sans'] font-bold text-sm tracking-tight">
+      <a class="text-slate-600 dark:text-slate-400 hover:text-blue-800 transition-colors" href="faqs.html">FAQ</a>
+      <a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1" href="code-5.html">Help</a>
+      <a class="text-slate-600 dark:text-slate-400 hover:text-blue-800 transition-colors" href="about.html">About</a>
+      <a class="text-slate-600 dark:text-slate-400 hover:text-blue-800 transition-colors"
+        href="contact.html">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button
+        class="bg-secondary text-white px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-widest hover:scale-98 active:opacity-80 transition-all shadow-lg shadow-secondary/20"
+        onclick="window.location.href='code-3.html'">Voter Login</button>
+      <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+        <span class="material-symbols-outlined text-slate-600">account_circle</span>
+      </button>
+    </div>
+  </header>
+  <main class="pt-32 pb-20">
+    <!-- Hero Banner Section -->
+    <section class="max-w-7xl mx-auto px-6 mb-12">
+      <div class="sovereign-gradient rounded-xl p-12 md:p-20 text-center relative overflow-hidden">
+        <!-- Decorative pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none"
+          style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;">
+        </div>
+        <h1 class="text-white text-4xl md:text-6xl font-black mb-4 tracking-tighter leading-none">
+          Search our Help Centre<br />
+          <span class="text-on-primary-container">सहायता केंद्र खोजें</span>
+        </h1>
+        <div class="max-w-2xl mx-auto mt-10 relative">
+          <input
+            class="w-full bg-white border-0 h-16 rounded-full px-8 text-on-background text-lg shadow-2xl focus:ring-4 focus:ring-secondary/30 transition-all pr-20"
+            placeholder="Type your question (e.g., How to link Aadhaar?)" type="text" />
+          <button
+            class="absolute right-2 top-2 bottom-2 aspect-square bg-secondary rounded-full flex items-center justify-center text-white">
+            <span class="material-symbols-outlined">search</span>
+          </button>
+        </div>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <span
+            class="px-4 py-2 bg-white/10 text-white rounded-full text-xs font-bold border border-white/20 hover:bg-white/20 cursor-pointer transition-colors">EVM
+            Security</span>
+          <span
+            class="px-4 py-2 bg-white/10 text-white rounded-full text-xs font-bold border border-white/20 hover:bg-white/20 cursor-pointer transition-colors">Voter
+            ID Link</span>
+          <span
+            class="px-4 py-2 bg-white/10 text-white rounded-full text-xs font-bold border border-white/20 hover:bg-white/20 cursor-pointer transition-colors">OTP
+            Issues</span>
+          <span
+            class="px-4 py-2 bg-white/10 text-white rounded-full text-xs font-bold border border-white/20 hover:bg-white/20 cursor-pointer transition-colors">Form
+            6B</span>
+        </div>
+      </div>
+    </section>
+    <!-- Tabbed Navigation -->
+    <section class="max-w-7xl mx-auto px-6 mb-12">
+      <div class="flex flex-col md:flex-row gap-4 border-b border-surface-container-high">
+        <button class="px-8 py-4 flex items-center gap-3 text-sm font-black border-b-4 border-secondary text-primary">
+          <span class="material-symbols-outlined">quiz</span>
+          <span>FREQUENTLY ASKED QUESTIONS</span>
+        </button>
+        <button
+          class="px-8 py-4 flex items-center gap-3 text-sm font-bold text-outline hover:text-primary transition-colors">
+          <span class="material-symbols-outlined">call</span>
+          <span>HELP &amp; CONTACT</span>
+        </button>
+        <button
+          class="px-8 py-4 flex items-center gap-3 text-sm font-bold text-outline hover:text-primary transition-colors">
+          <span class="material-symbols-outlined">info</span>
+          <span>ABOUT eMATDAAN</span>
+        </button>
+      </div>
+    </section>
+    <!-- Content Area: FAQ (Active Tab) -->
+    <section class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row gap-12">
+      <!-- Left Sidebar Categories -->
+      <aside class="lg:w-72 shrink-0">
+        <div class="sticky top-40 space-y-2">
+          <h3 class="font-['Public_Sans'] font-semibold text-xs uppercase tracking-widest text-blue-900 mb-6 px-4">Help
+            Categories</h3>
+          <a class="flex items-center gap-4 p-4 bg-blue-50 dark:bg-blue-900/20 text-blue-900 dark:text-blue-300 rounded-r-full font-bold border-l-4 border-blue-900 transition-all"
+            href="#voting-process">
+            <span class="material-symbols-outlined text-xl">how_to_vote</span>
+            <span class="text-xs tracking-tight">Voting Process</span>
+          </a>
+          <a class="flex items-center gap-4 p-4 text-slate-500 hover:bg-slate-100 rounded-r-full transition-all hover:translate-x-1"
+            href="#registration">
+            <span class="material-symbols-outlined text-xl">person_add</span>
+            <span class="text-xs tracking-tight">Registration</span>
+          </a>
+          <a class="flex items-center gap-4 p-4 text-slate-500 hover:bg-slate-100 rounded-r-full transition-all hover:translate-x-1"
+            href="#aadhaar">
+            <span class="material-symbols-outlined text-xl">fingerprint</span>
+            <span class="text-xs tracking-tight">Aadhaar Link</span>
+          </a>
+          <a class="flex items-center gap-4 p-4 text-slate-500 hover:bg-slate-100 rounded-r-full transition-all hover:translate-x-1"
+            href="#security">
+            <span class="material-symbols-outlined text-xl">verified_user</span>
+            <span class="text-xs tracking-tight">Security</span>
+          </a>
+          <a class="flex items-center gap-4 p-4 text-slate-500 hover:bg-slate-100 rounded-r-full transition-all hover:translate-x-1"
+            href="#legal">
+            <span class="material-symbols-outlined text-xl">gavel</span>
+            <span class="text-xs tracking-tight">Legal Context</span>
+          </a>
+          <div class="mt-12 bg-surface-container-low rounded-xl p-6 border border-outline-variant/20">
+            <h4 class="text-xs font-black uppercase mb-2">Was this helpful?</h4>
+            <p class="text-[10px] text-outline mb-4 leading-relaxed">Your feedback helps us improve the democratic
+              experience.</p>
+            <div class="flex gap-2">
+              <button
+                class="flex-1 py-2 bg-white rounded-lg border border-outline-variant text-xs font-bold hover:bg-green-50 hover:border-green-600 transition-colors">Yes</button>
+              <button
+                class="flex-1 py-2 bg-white rounded-lg border border-outline-variant text-xs font-bold hover:bg-red-50 hover:border-red-600 transition-colors">No</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <!-- Main Content: FAQ Content -->
+      <div class="flex-1 space-y-12">
+        <!-- Voting Process Section -->
+        <div id="voting-process">
+          <h2 class="text-3xl font-black tracking-tight mb-8 flex items-baseline gap-4">
+            Voting Process <span class="text-xl text-outline font-normal">| मतदान प्रक्रिया</span>
+          </h2>
+          <div class="space-y-4">
+            <!-- FAQ Accordion Item -->
+            <div class="bg-surface-container-lowest rounded-xl p-6 border-l-4 border-blue-900 shadow-sm">
+              <button class="flex items-center justify-between w-full text-left">
+                <span class="font-bold text-primary">Can I vote from anywhere in the world?</span>
+                <span class="material-symbols-outlined text-secondary">expand_more</span>
+              </button>
+              <div class="mt-4 text-sm text-on-surface-variant leading-relaxed">
+                Currently, eMATDAAN pilot supports voting from registered home constituencies for domestic migrants.
+                Universal "vote from anywhere" is subject to legislative approval and ECI rollout schedules.
+              </div>
+            </div>
+            <div id="registration" class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <button class="flex items-center justify-between w-full text-left">
+                <span class="font-bold text-primary">What if my connection drops during the ballot submission?</span>
+                <span class="material-symbols-outlined text-outline">expand_more</span>
+              </button>
+            </div>
+            <div id="aadhaar" class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <button class="flex items-center justify-between w-full text-left">
+                <span class="font-bold text-primary">Is the secrecy of my ballot maintained digitally?</span>
+                <span class="material-symbols-outlined text-outline">expand_more</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Myth vs Reality Section -->
+        <div id="security" class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/20">
+          <h3 class="text-xl font-black mb-8">Democracy Myth-Busting <span
+              class="text-sm font-bold text-outline block">सच्चाई और भ्रम</span></h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl p-6 border-l-4 border-red-600">
+              <span
+                class="inline-block bg-red-100 text-red-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase mb-4">Myth</span>
+              <p class="font-bold text-primary mb-2">EVMs can be hacked via Bluetooth or WiFi.</p>
+              <p class="text-xs text-outline leading-relaxed">Reality: EVMs are standalone machines with no radio
+                frequency capabilities or internet connectivity.</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 border-l-4 border-tertiary">
+              <span
+                class="inline-block bg-green-100 text-tertiary px-3 py-1 rounded-full text-[10px] font-bold uppercase mb-4">Reality</span>
+              <p class="font-bold text-primary mb-2">Triple-layer encryption and physical audits.</p>
+              <p class="text-xs text-outline leading-relaxed">Every digital vote is cross-verified with an offline,
+                end-to-end verifiable audit trail (VVPAT equivalent for e-voting).</p>
+            </div>
+          </div>
+        </div>
+        <!-- Complaint Registration Form Section (Preview) -->
+        <div id="legal" class="bg-white rounded-xl p-10 shadow-2xl relative overflow-hidden">
+          <div class="absolute top-0 right-0 p-6">
+            <span class="material-symbols-outlined text-6xl text-surface-container-low select-none">edit_document</span>
+          </div>
+          <h3 class="text-2xl font-black mb-2">Register a Complaint</h3>
+          <p class="text-outline text-sm mb-8">Unable to find an answer? Open a formal grievance ticket with the
+            Election Commission.</p>
+          <form class="grid md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label class="text-[10px] font-bold uppercase tracking-widest text-outline">Grievance Type</label>
+              <select
+                class="w-full bg-surface-container-low border-0 rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary">
+                <option>Technical Issue (Login/OTP)</option>
+                <option>Registration Dispute</option>
+                <option>Voter ID Correction</option>
+                <option>Accessibility Barrier</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label class="text-[10px] font-bold uppercase tracking-widest text-outline">State / UT</label>
+              <select
+                class="w-full bg-surface-container-low border-0 rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary">
+                <option>Select State</option>
+                <option>Delhi</option>
+                <option>Maharashtra</option>
+                <option>Karnataka</option>
+              </select>
+            </div>
+            <div class="md:col-span-2 space-y-2">
+              <label class="text-[10px] font-bold uppercase tracking-widest text-outline">Detailed Description</label>
+              <textarea
+                class="w-full bg-surface-container-low border-0 rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary"
+                placeholder="Describe your issue in detail..." rows="4"></textarea>
+            </div>
+            <div class="md:col-span-2 flex items-center justify-between">
+              <div class="flex items-center gap-2 text-tertiary">
+                <span class="material-symbols-outlined text-sm">verified</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest">Privacy Verified</span>
+              </div>
+              <button
+                class="bg-primary text-white px-10 py-3 rounded-full font-bold text-xs uppercase tracking-widest shadow-lg hover:shadow-primary/30 transition-all"
+                type="submit">Submit Complaint</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- Technical Stack / About Section -->
+    <section class="max-w-7xl mx-auto px-6 mt-24">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-8 bg-surface-container-low rounded-xl text-center border-t-4 border-blue-900">
+          <span class="material-symbols-outlined text-4xl text-blue-900 mb-4">security</span>
+          <h4 class="font-black text-sm uppercase mb-4">Zero-Knowledge Security</h4>
+          <p class="text-xs text-outline leading-relaxed">Our infrastructure utilizes AES-256 bit encryption and
+            Zero-knowledge proofs to ensure even administrators cannot see how you voted.</p>
+        </div>
+        <div class="p-8 bg-surface-container-low rounded-xl text-center border-t-4 border-secondary">
+          <span class="material-symbols-outlined text-4xl text-secondary mb-4">cloud_done</span>
+          <h4 class="font-black text-sm uppercase mb-4">NIC Tier-IV Data Centres</h4>
+          <p class="text-xs text-outline leading-relaxed">Hosted on sovereign clouds across multiple disaster recovery
+            sites to ensure 100% uptime during peak election hours.</p>
+        </div>
+        <div class="p-8 bg-surface-container-low rounded-xl text-center border-t-4 border-tertiary">
+          <span class="material-symbols-outlined text-4xl text-tertiary mb-4">accessible</span>
+          <h4 class="font-black text-sm uppercase mb-4">Universal Accessibility</h4>
+          <p class="text-xs text-outline leading-relaxed">Fully compliant with WCAG 2.1 AA standards, supporting screen
+            readers, high contrast, and 22 scheduled Indian languages.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-slate-100 dark:bg-slate-950 india-tricolor-bottom">
+    <div
+      class="w-full py-16 px-8 flex flex-col md:flex-row justify-between items-start gap-12 max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-xs space-y-6">
+        <div class="font-bold text-emerald-700 dark:text-emerald-500 text-xl leading-none">
+          ELECTION COMMISSION<br />
+          <span class="text-blue-900">OF INDIA</span>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">The Election Commission of India is an autonomous
+          constitutional authority responsible for administering election processes in India at national, state and
+          district level.</p>
+        <div class="flex gap-4">
+          <div
+            class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center cursor-pointer hover:bg-primary hover:text-white transition-all">
+            <span class="material-symbols-outlined text-sm">share</span></div>
+          <div
+            class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center cursor-pointer hover:bg-primary hover:text-white transition-all">
+            <span class="material-symbols-outlined text-sm">alternate_email</span></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-12 flex-1">
+        <div class="space-y-4">
+          <h5 class="text-[10px] font-black uppercase tracking-widest text-blue-900">Quick Links</h5>
+          <ul class="text-xs space-y-2 text-slate-500 font-medium">
+            <li><a class="hover:text-secondary" href="code.html">Voter Portal</a></li>
+            <li><a class="hover:text-secondary" href="candidate-info.html">Political Parties</a></li>
+            <li><a class="hover:text-secondary" href="code-4.html">Election Results</a></li>
+            <li><a class="hover:text-secondary" href="faqs.html">EVM/VVPAT</a></li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h5 class="text-[10px] font-black uppercase tracking-widest text-blue-900">Legal &amp; Policy</h5>
+          <ul class="text-xs space-y-2 text-slate-500 font-medium">
+            <li><a class="hover:text-secondary" href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="hover:text-secondary" href="terms.html">Terms of Service</a></li>
+            <li><a class="hover:text-secondary" href="privacy-policy.html">Cyber Security</a></li>
+            <li><a class="hover:text-secondary" href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+        <div class="space-y-4 col-span-2 md:col-span-1">
+          <h5 class="text-[10px] font-black uppercase tracking-widest text-blue-900">Contact Helpline</h5>
+          <p class="text-xl font-black text-secondary">1950</p>
+          <p class="text-xs text-slate-500">Toll-free across India</p>
+          <div class="mt-4 pt-4 border-t border-slate-200">
+            <p class="text-[10px] font-bold uppercase text-outline">Visitor Count</p>
+            <p class="text-lg font-mono tracking-tighter text-blue-900">1,24,98,432</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white/50 dark:bg-black/20 py-6 px-8 text-center">
+      <p class="font-['Public_Sans'] text-xs leading-relaxed text-slate-500">
+        © 2024 Election Commission of India. All Rights Reserved. | भारत निर्वाचन आयोग<br />
+        <span class="opacity-50 text-[10px]">Site designed and maintained by National Informatics Centre (NIC)</span>
+      </p>
+    </div>
+  </footer>
+  <!-- Floating Action Button for Help -->
+  <button
+    class="fixed bottom-8 right-8 w-16 h-16 sovereign-gradient text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40">
+    <span class="material-symbols-outlined text-3xl">chat</span>
+  </button>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+</body>
+
+</html>

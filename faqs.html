@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>eMATDAAN | Frequently Asked Questions</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+        id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary-fixed": "#dae2ff", "tertiary-container": "#024200", "primary-container": "#003380", "on-surface-variant": "#434651", "error": "#ba1a1a", "outline": "#747782", "on-background": "#191c1e", "outline-variant": "#c4c6d3", "secondary": "#a53d00", "on-surface": "#191c1e", "tertiary-fixed": "#8dfc75", "surface-container-high": "#e6e8eb", "on-tertiary-container": "#4cb73a", "surface-tint": "#385ba9", "tertiary": "#012900", "surface-container": "#eceef1", "secondary-container": "#f85f00", "surface-container-low": "#f2f4f7", "surface": "#f7f9fc", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "tertiary-fixed-dim": "#72de5c", "on-primary-container": "#7e9ff2", "primary-fixed-dim": "#b1c5ff", "on-secondary": "#ffffff", "surface-container-highest": "#e0e3e6", "primary": "#001f54", "background": "#f7f9fc", "secondary-fixed": "#ffdbcd" }, fontFamily: { "headline": ["Public Sans", "Noto Sans Devanagari"], "body": ["Public Sans", "Noto Sans Devanagari"] }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" } } } }</script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .devanagari {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 0.85em;
+        }
+
+        .sovereign-gradient {
+            background: linear-gradient(135deg, #001f54 0%, #003380 100%);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer.open {
+            max-height: 500px;
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface">
+    <div
+        class="bg-primary-container text-white py-2 px-8 flex justify-between items-center text-xs font-medium sticky top-0 z-[60]">
+        <div class="flex items-center gap-6"><span
+                class="bg-secondary-container text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">FAQs</span><span
+                class="text-white/70">Everything you need to know about eMATDAAN</span></div>
+        <div class="flex items-center gap-4"><button
+                class="flex items-center gap-1 hover:text-on-primary-container"><span
+                    class="material-symbols-outlined text-sm">language</span><span>ENGLISH</span></button></div>
+    </div>
+    <header class="bg-white shadow-lg sticky top-[36px] z-50">
+        <div class="flex justify-between items-center h-[72px] px-8 max-w-full mx-auto">
+            <a href="code.html" class="text-2xl font-bold text-[#003380] flex flex-col leading-none"><span
+                    class="tracking-tight text-xl font-extrabold">eMATDAAN</span><span
+                    class="text-[10px] font-normal uppercase tracking-[0.2em] opacity-70">Rashtriya Digital
+                    Portal</span></a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-slate-600 font-medium hover:text-[#003380]" href="code.html">Home</a><a
+                    class="text-slate-600 font-medium hover:text-[#003380]" href="code-2.html">Register</a>
+                <a class="text-slate-600 font-medium hover:text-[#003380]" href="code-6.html">Cast Vote</a>
+                <a class="text-slate-600 font-medium hover:text-[#003380]" href="code-4.html">Results</a>
+                <a class="text-[#003380] border-b-2 border-[#003380] pb-1 font-semibold" href="faqs.html">FAQs</a>
+            </nav>
+            <button class="bg-secondary-container text-white px-6 py-2 rounded-full font-bold text-sm shadow-md"
+                onclick="window.location.href='code-3.html'">Voter Login</button>
+        </div>
+    </header>
+
+    <section class="sovereign-gradient text-white py-16">
+        <div class="container mx-auto px-8 text-center">
+            <h1 class="text-4xl lg:text-5xl font-black tracking-tight mb-2">Frequently Asked Questions</h1>
+            <p class="devanagari text-2xl font-bold opacity-80">अक्सर पूछे जाने वाले प्रश्न</p>
+            <p class="text-sm text-primary-fixed-dim mt-4 max-w-xl mx-auto">Find answers to common questions about
+                online voting, registration, and the eMATDAAN platform.</p>
+        </div>
+    </section>
+
+    <!-- Search -->
+    <section class="py-8 container mx-auto px-8">
+        <div class="max-w-2xl mx-auto relative">
+            <input
+                class="w-full bg-white border border-outline-variant/20 h-14 rounded-full px-6 shadow-lg focus:ring-4 focus:ring-primary/10 pr-14"
+                placeholder="Search FAQs..." type="text" oninput="filterFAQs(this.value)" />
+            <span class="absolute right-5 top-4 material-symbols-outlined text-outline">search</span>
+        </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <section class="container mx-auto px-8 mb-8">
+        <div class="max-w-4xl mx-auto flex flex-wrap gap-2 justify-center">
+            <button class="px-5 py-2 rounded-full text-xs font-bold bg-primary text-white shadow-sm"
+                onclick="filterCategory('all', this)">All</button>
+            <button
+                class="px-5 py-2 rounded-full text-xs font-bold bg-surface-container-high text-on-surface-variant hover:bg-primary/10"
+                onclick="filterCategory('registration', this)">Registration</button>
+            <button
+                class="px-5 py-2 rounded-full text-xs font-bold bg-surface-container-high text-on-surface-variant hover:bg-primary/10"
+                onclick="filterCategory('voting', this)">Voting</button>
+            <button
+                class="px-5 py-2 rounded-full text-xs font-bold bg-surface-container-high text-on-surface-variant hover:bg-primary/10"
+                onclick="filterCategory('security', this)">Security</button>
+            <button
+                class="px-5 py-2 rounded-full text-xs font-bold bg-surface-container-high text-on-surface-variant hover:bg-primary/10"
+                onclick="filterCategory('results', this)">Results</button>
+            <button
+                class="px-5 py-2 rounded-full text-xs font-bold bg-surface-container-high text-on-surface-variant hover:bg-primary/10"
+                onclick="filterCategory('technical', this)">Technical</button>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="py-8 container mx-auto px-8">
+        <div class="max-w-4xl mx-auto space-y-4" id="faq-container">
+
+            <!-- Registration FAQs -->
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="registration">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">Who is eligible to register on eMATDAAN?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">Any Indian citizen who is 18 years
+                        of age or above on the qualifying date and is not disqualified under any law is eligible to
+                        register. You must have a valid Aadhaar number, and your biometric verification must pass for
+                        registration to be approved by the Electoral Registration Officer (ERO).</div>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="registration">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">How long does registration approval take?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">After you submit Form 6, the ERO
+                        verifies your application. Typically this takes 7-15 working days. You'll receive an SMS and
+                        email notification when your application status updates. You can track progress on the Voter
+                        Status page.</div>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="registration">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">Can I register if I'm already on the physical electoral
+                        roll?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">Yes! If you're already a
+                        registered voter, you need to link your existing EPIC with your Aadhaar to enable digital
+                        voting. This is a one-time linking process done via the Login page.</div>
+                </div>
+            </div>
+
+            <!-- Voting FAQs -->
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="voting">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">How does online voting work on eMATDAAN?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">On polling day, you log in with
+                        Aadhaar + OTP, complete biometric verification, view the ballot for your constituency, select
+                        your preferred candidate, confirm your choice, and receive a digitally signed receipt. The
+                        entire process uses end-to-end encryption — your vote choice is never stored in identifiable
+                        form.</div>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="voting">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">Can I vote both online and at a physical booth?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">No. Once you cast your vote
+                        through eMATDAAN, it is marked in the electoral roll. You cannot vote again at a physical booth.
+                        Similarly, if you've voted at a booth, your eMATDAAN ballot will show as "already cast."</div>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="voting">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">Can I change my vote after casting it?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">No. Once you confirm and submit
+                        your vote, it is irrevocable. The system is designed to prevent any modification or retraction
+                        of ballots, ensuring election integrity. You will see a clear confirmation screen before final
+                        submission.</div>
+                </div>
+            </div>
+
+            <!-- Security FAQs -->
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="security">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">How is my vote kept secret?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">Your vote is encrypted using
+                        zero-knowledge proof architecture. The system separates your identity from your ballot choice at
+                        the protocol level. Not even ECI system administrators can link a voter to their specific vote.
+                        This has been audited by CERT-In and independent cryptography experts.</div>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="security">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">What if someone forces me to vote a certain way?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">Coerced voting is a criminal
+                        offense. The eMATDAAN system requires biometric verification, making proxy voting impossible. If
+                        you're under duress, contact the 1950 helpline. The system is designed so that no one else can
+                        see your screen during voting.</div>
+                </div>
+            </div>
+
+            <!-- Results FAQs -->
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="results">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">When are results declared?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">Results are declared on the
+                        counting day as scheduled by the Election Commission. Digital votes from eMATDAAN are counted
+                        alongside physical EVM votes. Live updates are available on the Results page once the counting
+                        process begins.</div>
+                </div>
+            </div>
+
+            <!-- Technical FAQs -->
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="technical">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">What devices and browsers are supported?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">eMATDAAN works on Chrome 90+,
+                        Firefox 90+, Safari 15+, and Edge 90+. It supports smartphones (Android 10+, iOS 15+), tablets,
+                        and desktop computers. A stable internet connection of at least 1 Mbps is recommended during
+                        voting.</div>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden"
+                data-category="technical">
+                <button class="w-full px-8 py-6 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="font-bold text-primary pr-4">What happens if my internet drops while voting?</span>
+                    <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+                </button>
+                <div class="faq-answer px-8">
+                    <div class="pb-6 text-sm text-on-surface-variant leading-relaxed">Your vote is only final after you
+                        see the confirmation receipt. If your connection drops before confirmation, your vote is not
+                        cast. You can log back in and restart the process within the polling time window. The system
+                        uses atomic transactions to ensure no partial votes are recorded.</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Still have questions? -->
+        <div
+            class="max-w-4xl mx-auto mt-12 bg-primary-fixed/30 p-8 rounded-xl border border-primary-container/10 text-center">
+            <h3 class="text-xl font-bold text-primary mb-2">Still have questions?</h3>
+            <p class="text-sm text-on-surface-variant mb-6">Can't find what you're looking for? Contact us directly.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="contact.html"
+                    class="bg-primary-container text-white px-8 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-all flex items-center gap-2"><span
+                        class="material-symbols-outlined text-sm">mail</span> Contact Us</a>
+                <a href="grievances.html"
+                    class="border-2 border-primary-container text-primary-container px-8 py-3 rounded-full font-bold text-sm hover:bg-primary-container/5 transition-all flex items-center gap-2"><span
+                        class="material-symbols-outlined text-sm">report</span> File Grievance</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#1A1A2E] text-white">
+        <div class="h-1.5 w-full flex">
+            <div class="w-1/3 bg-secondary"></div>
+            <div class="w-1/3 bg-white"></div>
+            <div class="w-1/3 bg-tertiary-fixed-dim"></div>
+        </div>
+        <div class="w-full py-12 px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-xs text-slate-500">© 2025 Election Commission of India. All Rights Reserved.</div>
+            <div class="flex gap-8 text-xs text-slate-400"><a class="hover:text-white"
+                    href="privacy-policy.html">Privacy Policy</a><a class="hover:text-white"
+                    href="terms.html">Terms</a><a class="hover:text-white" href="accessibility.html">Accessibility</a><a
+                    class="hover:text-white" href="contact.html">Contact</a></div>
+        </div>
+    </footer>
+    <script>
+        function toggleFaq(btn) { const answer = btn.nextElementSibling; const icon = btn.querySelector('.material-symbols-outlined'); answer.classList.toggle('open'); icon.style.transform = answer.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0)'; }
+        function filterFAQs(query) { const items = document.querySelectorAll('.faq-item'); items.forEach(item => { const text = item.textContent.toLowerCase(); item.style.display = text.includes(query.toLowerCase()) ? 'block' : 'none'; }); }
+        function filterCategory(cat, btn) { const items = document.querySelectorAll('.faq-item'); items.forEach(item => { item.style.display = (cat === 'all' || item.dataset.category === cat) ? 'block' : 'none'; }); document.querySelectorAll('.container button[onclick^="filterCategory"]').forEach(b => { b.className = 'px-5 py-2 rounded-full text-xs font-bold bg-surface-container-high text-on-surface-variant hover:bg-primary/10'; }); btn.className = 'px-5 py-2 rounded-full text-xs font-bold bg-primary text-white shadow-sm'; }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+</body>
+
+</html>

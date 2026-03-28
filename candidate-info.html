@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>eMATDAAN | Candidate Information</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary-fixed": "#dae2ff", "tertiary-container": "#024200", "primary-container": "#003380", "on-surface-variant": "#434651", "on-secondary-fixed": "#360f00", "error": "#ba1a1a", "outline": "#747782", "surface-bright": "#f7f9fc", "on-background": "#191c1e", "outline-variant": "#c4c6d3", "secondary": "#a53d00", "on-surface": "#191c1e", "tertiary-fixed": "#8dfc75", "surface-container-high": "#e6e8eb", "inverse-surface": "#2d3133", "inverse-primary": "#b1c5ff", "on-tertiary-container": "#4cb73a", "on-primary-fixed": "#001946", "on-secondary-container": "#4e1800", "surface-tint": "#385ba9", "tertiary": "#012900", "surface-container": "#eceef1", "secondary-container": "#f85f00", "secondary-fixed-dim": "#ffb597", "surface-container-low": "#f2f4f7", "error-container": "#ffdad6", "surface": "#f7f9fc", "surface-container-lowest": "#ffffff", "secondary-fixed": "#ffdbcd", "on-primary": "#ffffff", "tertiary-fixed-dim": "#72de5c", "on-primary-container": "#7e9ff2", "on-tertiary": "#ffffff", "primary-fixed-dim": "#b1c5ff", "on-secondary": "#ffffff", "surface-container-highest": "#e0e3e6", "on-error": "#ffffff", "surface-dim": "#d8dadd", "on-error-container": "#93000a", "primary": "#001f54", "surface-variant": "#e0e3e6", "background": "#f7f9fc", "on-primary-fixed-variant": "#1b4390", "on-tertiary-fixed": "#012200" }, fontFamily: { "headline": ["Public Sans", "Noto Sans Devanagari", "sans-serif"], "body": ["Public Sans", "Noto Sans Devanagari", "sans-serif"], "label": ["Public Sans", "Noto Sans Devanagari", "sans-serif"] }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" } } } }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .devanagari { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 0.85em; }
+        .sovereign-gradient { background: linear-gradient(135deg, #001f54 0%, #003380 100%); }
+        .toggle-btn.active { background: #003380; color: #fff; }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface">
+    <!-- TOP BAR -->
+    <div class="bg-primary-container text-white py-2 px-8 flex justify-between items-center text-xs font-medium sticky top-0 z-[60]">
+        <div class="flex items-center gap-6"><span
+                class="bg-secondary-container text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">KNOW
+                YOUR CANDIDATE</span><span class="text-white/70">Transparency is the pillar of democracy</span></div>
+        <div class="flex items-center gap-4"><button
+                class="flex items-center gap-1 hover:text-on-primary-container transition-colors"><span
+                    class="material-symbols-outlined text-sm">language</span><span>ENGLISH</span></button></div>
+    </div>
+    <!-- NAV -->
+    <header class="bg-white shadow-lg sticky top-[36px] z-50">
+        <div class="flex justify-between items-center h-[72px] px-8 max-w-full mx-auto">
+            <a href="code.html" class="text-2xl font-bold text-[#003380] flex items-center gap-3">
+                <div class="flex flex-col leading-none"><span
+                        class="tracking-tight text-xl font-extrabold">eMATDAAN</span><span
+                        class="text-[10px] font-normal uppercase tracking-[0.2em] opacity-70">Rashtriya Digital
+                        Portal</span></div>
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-slate-600 font-medium hover:text-[#003380] transition-colors" href="code.html">Home</a>
+                <a class="text-slate-600 font-medium hover:text-[#003380] transition-colors" href="code-2.html">Register</a>
+                <a class="text-[#003380] border-b-2 border-[#003380] pb-1 font-semibold" href="candidate-info.html">Candidates</a>
+                <a class="text-slate-600 font-medium hover:text-[#003380] transition-colors" href="code-4.html">Results</a>
+                <a class="text-slate-600 font-medium hover:text-[#003380] transition-colors" href="code-5.html">Help</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button class="bg-secondary-container text-white px-6 py-2 rounded-full font-bold text-sm shadow-md hover:shadow-lg transition-transform active:scale-95"
+                    onclick="window.location.href='code-3.html'">Voter Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="sovereign-gradient text-white py-16">
+        <div class="container mx-auto px-8 text-center">
+            <h1 class="text-4xl lg:text-5xl font-black tracking-tight mb-4">Know Your Candidates<br /><span
+                    class="devanagari text-3xl font-bold opacity-80">अपने उम्मीदवारों को जानें</span></h1>
+            <p class="text-lg text-primary-fixed-dim max-w-2xl mx-auto mb-8">View candidate profiles, affidavits,
+                criminal records, and party affiliations for your constituency.</p>
+            <div class="max-w-xl mx-auto relative">
+                <input id="hero-search"
+                    class="w-full bg-white border-0 h-14 rounded-full px-6 text-on-surface shadow-2xl focus:ring-4 focus:ring-secondary/30 pr-14"
+                    placeholder="Search by candidate name or party..." type="text" oninput="applyFilters()" />
+                <button onclick="applyFilters()"
+                    class="absolute right-2 top-2 bottom-2 aspect-square bg-secondary-container rounded-full flex items-center justify-center text-white"><span
+                        class="material-symbols-outlined">search</span></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <section class="bg-surface-container-lowest border-b border-outline-variant/10 py-4 px-8 sticky top-[108px] z-40">
+        <div class="container mx-auto flex flex-wrap gap-3 items-center">
+            <select id="filter-state" onchange="applyFilters()"
+                class="rounded-full bg-surface-container-high border-none text-xs font-bold focus:ring-primary px-4 py-2">
+                <option value="">All States</option>
+                <option>Delhi</option><option>Uttar Pradesh</option><option>Maharashtra</option><option>West Bengal</option><option>Kerala</option><option>Tamil Nadu</option><option>Bihar</option><option>Karnataka</option><option>Rajasthan</option><option>Gujarat</option>
+            </select>
+            <select id="filter-party" onchange="applyFilters()"
+                class="rounded-full bg-surface-container-high border-none text-xs font-bold focus:ring-primary px-4 py-2">
+                <option value="">All Parties</option>
+                <option value="BJP">BJP</option><option value="INC">INC</option><option value="AAP">AAP</option><option value="BSP">BSP</option><option value="IND">Independent</option>
+            </select>
+            <!-- Lok Sabha / Vidhan Sabha Toggle -->
+            <div class="flex bg-surface-container-high rounded-full p-0.5 gap-0.5">
+                <button class="toggle-btn active rounded-full px-5 py-2 text-xs font-bold transition-all" data-type="loksabha" onclick="toggleElectionType(this)">
+                    <span class="material-symbols-outlined text-sm align-middle mr-1">account_balance</span> Lok Sabha
+                </button>
+                <button class="toggle-btn rounded-full px-5 py-2 text-xs font-bold text-slate-600 hover:text-primary transition-all" data-type="vidhansabha" onclick="toggleElectionType(this)">
+                    <span class="material-symbols-outlined text-sm align-middle mr-1">domain</span> Vidhan Sabha
+                </button>
+            </div>
+            <!-- Result Count -->
+            <span id="result-count" class="ml-auto text-xs font-bold text-outline">Showing 5 candidates</span>
+        </div>
+    </section>
+
+    <!-- CANDIDATE CARDS -->
+    <section class="py-12 container mx-auto px-8">
+        <div id="candidate-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Candidate 1 -->
+            <div class="candidate-card bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-xl transition-all border-l-4 border-secondary-container"
+                data-name="Vikram Aditya Singh" data-party="BJP" data-state="Delhi" data-type="loksabha">
+                <div class="flex items-start gap-4 mb-4">
+                    <img class="w-16 h-16 rounded-lg object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtq8nmJ1KE9eqSkiHYqOCOci0wkpHuprlEGhhlbP6RfN_b_T1uXEcHKzka59o2zoaIS38Zv28YzzTwPzMMW69stTGzrlzVQAxTnyNO8W5ehDV_FLe9FXLU7nR-PF1dnJlvtmDJGZd5dHLLrcrpmix3wtZ-RezUB5ZWluU_mjH6p_Hg0BNhmaBpDe5yO-tfZLO9PW7N6N9wz3bnNga-NGlKkrww2oaGhaLiLTmSJp9va2TxU4dTRubTOmpllTUY_V-5MwApZUbl-Ew"
+                        alt="Candidate photo" />
+                    <div class="flex-1">
+                        <h3 class="text-lg font-black text-primary">Vikram Aditya Singh</h3>
+                        <span class="bg-secondary-container text-white text-[10px] font-bold px-2 py-0.5 rounded-full">BJP</span>
+                        <p class="text-xs text-on-surface-variant mt-1">Bharatiya Janata Party</p>
+                    </div>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Constituency</span><span class="font-bold">New Delhi — PC #19</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Education</span><span class="font-bold">Ph.D. Public Policy</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Age</span><span class="font-bold">52 Years</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Criminal Cases</span><span class="font-bold text-on-tertiary-container">None</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Assets</span><span class="font-bold">₹12.4 Cr</span></div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-outline-variant/20 flex gap-2">
+                    <button class="flex-1 py-2 bg-primary-container text-white rounded-full text-[10px] font-bold hover:opacity-90">View Affidavit</button>
+                    <button class="flex-1 py-2 border border-primary-container text-primary-container rounded-full text-[10px] font-bold hover:bg-primary-container/5">Full Profile</button>
+                </div>
+            </div>
+
+            <!-- Candidate 2 -->
+            <div class="candidate-card bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-xl transition-all border-l-4 border-primary-container"
+                data-name="Priyanka Deshpande" data-party="INC" data-state="Delhi" data-type="loksabha">
+                <div class="flex items-start gap-4 mb-4">
+                    <img class="w-16 h-16 rounded-lg object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkYiF2ooUzZyYQPAIRAM_8wsw6U9LTZJxi33dNf0TfE7Cxqc-HCBnfLSeKFf9jgb1o2JTVuwqi2XGRSxoakob-yh_ihadb0nyF1PK1y7z_pfiPRZsOlUBLGxk0T4_-t4S_US_vegS9ThM4wyPWQnUvL26HclJ4SJJnQMo_E3kF67TjF0TuqPs10fZG9SOW_i-akRwSaSH0gQoa7_NXiwxRSkVwiFgiyiXYeBUZuNi2StVVuwgZLQOX0iEZp3aVtXi2X52W_-CQX18"
+                        alt="Candidate photo" />
+                    <div class="flex-1">
+                        <h3 class="text-lg font-black text-primary">Priyanka Deshpande</h3>
+                        <span class="bg-primary-container text-white text-[10px] font-bold px-2 py-0.5 rounded-full">INC</span>
+                        <p class="text-xs text-on-surface-variant mt-1">Indian National Congress</p>
+                    </div>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Constituency</span><span class="font-bold">New Delhi — PC #19</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Education</span><span class="font-bold">MBA, Finance</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Age</span><span class="font-bold">44 Years</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Criminal Cases</span><span class="font-bold text-on-tertiary-container">None</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Assets</span><span class="font-bold">₹8.2 Cr</span></div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-outline-variant/20 flex gap-2">
+                    <button class="flex-1 py-2 bg-primary-container text-white rounded-full text-[10px] font-bold hover:opacity-90">View Affidavit</button>
+                    <button class="flex-1 py-2 border border-primary-container text-primary-container rounded-full text-[10px] font-bold hover:bg-primary-container/5">Full Profile</button>
+                </div>
+            </div>
+
+            <!-- Candidate 3 -->
+            <div class="candidate-card bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-xl transition-all border-l-4 border-outline"
+                data-name="Arvind Jha" data-party="AAP" data-state="Delhi" data-type="loksabha">
+                <div class="flex items-start gap-4 mb-4">
+                    <img class="w-16 h-16 rounded-lg object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl1wynkyF3CDbPA4FU1zapmncg-zZW1ej6FlRxrppaB-jUP1Y4GNhkGhq6FXMhS_blitsQ8tk_GiqabkHvzS7AsaJre5s7qlxjYlmlfcAj0cEIniRVAavcyBygcBH7tSTkCCa_w92szu22mTHr3qDGVWBSJf8HXCdI3w_s1pFcJMHBuFuS0Tk0g6sL_G-18G9Vg3rhkNueNEwwYiFqW7eBImatXGsXYYzXWeqzEiqDj0CZb759wAQ3dWaBjBKwyewjCYZEVwkgEzM"
+                        alt="Candidate photo" />
+                    <div class="flex-1">
+                        <h3 class="text-lg font-black text-primary">Arvind Jha</h3>
+                        <span class="bg-surface-container-highest text-outline text-[10px] font-bold px-2 py-0.5 rounded-full">AAP</span>
+                        <p class="text-xs text-on-surface-variant mt-1">Aam Aadmi Party</p>
+                    </div>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Constituency</span><span class="font-bold">New Delhi — PC #19</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Education</span><span class="font-bold">B.Tech Civil Eng.</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Age</span><span class="font-bold">38 Years</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Criminal Cases</span><span class="font-bold text-secondary">1 Pending</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Assets</span><span class="font-bold">₹2.1 Cr</span></div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-outline-variant/20 flex gap-2">
+                    <button class="flex-1 py-2 bg-primary-container text-white rounded-full text-[10px] font-bold hover:opacity-90">View Affidavit</button>
+                    <button class="flex-1 py-2 border border-primary-container text-primary-container rounded-full text-[10px] font-bold hover:bg-primary-container/5">Full Profile</button>
+                </div>
+            </div>
+
+            <!-- Candidate 4 -->
+            <div class="candidate-card bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-xl transition-all border-l-4 border-tertiary"
+                data-name="Suresh Kumar Yadav" data-party="BSP" data-state="Uttar Pradesh" data-type="vidhansabha">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+                        <span class="material-symbols-outlined text-3xl">person</span></div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-black text-primary">Suresh Kumar Yadav</h3>
+                        <span class="bg-tertiary-container text-white text-[10px] font-bold px-2 py-0.5 rounded-full">BSP</span>
+                        <p class="text-xs text-on-surface-variant mt-1">Bahujan Samaj Party</p>
+                    </div>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Constituency</span><span class="font-bold">Lucknow West — AC #175</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Education</span><span class="font-bold">BA, Political Science</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Age</span><span class="font-bold">56 Years</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Criminal Cases</span><span class="font-bold text-on-tertiary-container">None</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Assets</span><span class="font-bold">₹85 Lakh</span></div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-outline-variant/20 flex gap-2">
+                    <button class="flex-1 py-2 bg-primary-container text-white rounded-full text-[10px] font-bold hover:opacity-90">View Affidavit</button>
+                    <button class="flex-1 py-2 border border-primary-container text-primary-container rounded-full text-[10px] font-bold hover:bg-primary-container/5">Full Profile</button>
+                </div>
+            </div>
+
+            <!-- Candidate 5 -->
+            <div class="candidate-card bg-surface-container-lowest rounded-xl p-6 shadow-sm hover:shadow-xl transition-all border-l-4 border-outline-variant"
+                data-name="Meena Rani" data-party="IND" data-state="Maharashtra" data-type="vidhansabha">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+                        <span class="material-symbols-outlined text-3xl">person</span></div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-black text-primary">Meena Rani</h3>
+                        <span class="bg-outline text-white text-[10px] font-bold px-2 py-0.5 rounded-full">IND</span>
+                        <p class="text-xs text-on-surface-variant mt-1">Independent Candidate</p>
+                    </div>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Constituency</span><span class="font-bold">Mumbai South — AC #181</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Education</span><span class="font-bold">M.A. Social Work</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Age</span><span class="font-bold">41 Years</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Criminal Cases</span><span class="font-bold text-on-tertiary-container">None</span></div>
+                    <div class="flex justify-between"><span class="text-on-surface-variant">Assets</span><span class="font-bold">₹32 Lakh</span></div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-outline-variant/20 flex gap-2">
+                    <button class="flex-1 py-2 bg-primary-container text-white rounded-full text-[10px] font-bold hover:opacity-90">View Affidavit</button>
+                    <button class="flex-1 py-2 border border-primary-container text-primary-container rounded-full text-[10px] font-bold hover:bg-primary-container/5">Full Profile</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Results -->
+        <div id="no-results" class="hidden text-center py-20">
+            <span class="material-symbols-outlined text-6xl text-outline-variant mb-4">search_off</span>
+            <h3 class="text-xl font-bold text-primary mb-2">No Candidates Found</h3>
+            <p class="text-sm text-on-surface-variant">Try adjusting your search or filters.</p>
+        </div>
+
+        <!-- Transparency Note -->
+        <div class="mt-12 bg-tertiary-container/5 border border-tertiary/10 rounded-xl p-8 flex items-start gap-4">
+            <span class="material-symbols-outlined text-tertiary-container text-3xl"
+                style="font-variation-settings: 'FILL' 1;">gavel</span>
+            <div>
+                <h3 class="font-bold text-primary mb-2">Transparency Mandate</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed">As per Section 33A of the Representation of
+                    the People Act, 1951, all candidates contesting elections must disclose criminal antecedents, assets
+                    and liabilities, and educational qualifications in their nomination papers. The data displayed here
+                    is sourced from official ECI affidavits.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1A1A2E] text-white">
+        <div class="h-1.5 w-full flex">
+            <div class="w-1/3 bg-secondary"></div><div class="w-1/3 bg-white"></div><div class="w-1/3 bg-tertiary-fixed-dim"></div>
+        </div>
+        <div class="w-full py-16 px-12 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <div class="text-2xl font-bold text-white mb-6">eMATDAAN</div>
+                <p class="text-slate-400 text-sm leading-relaxed">The e-Matdaan portal is a flagship initiative of the Election Commission of India.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-xs">Voter Services</h4>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li><a class="hover:text-white" href="code-2.html">Register to Vote</a></li>
+                    <li><a class="hover:text-white" href="electoral-search.html">Search Electoral Roll</a></li>
+                    <li><a class="hover:text-white" href="e-epic.html">Download e-EPIC</a></li>
+                    <li><a class="hover:text-white" href="voter-education.html">Voter Education</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-xs">Quick Links</h4>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li><a class="hover:text-white" href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a class="hover:text-white" href="terms.html">Terms of Service</a></li>
+                    <li><a class="hover:text-white" href="accessibility.html">Accessibility</a></li>
+                    <li><a class="hover:text-white" href="rti.html">RTI Dashboard</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-xs">Contact</h4>
+                <div class="space-y-4 text-sm text-slate-400">
+                    <div class="flex items-start gap-3"><span class="material-symbols-outlined text-slate-500">call</span><span>1950 (Voter Helpline)</span></div>
+                    <div class="flex items-start gap-3"><span class="material-symbols-outlined text-slate-500">mail</span><span>complaints@eci.gov.in</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/5 py-8 px-12 text-center">
+            <div class="text-xs text-slate-500">© 2025 Election Commission of India. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        let activeElectionType = 'loksabha';
+
+        function toggleElectionType(btn) {
+            document.querySelectorAll('.toggle-btn').forEach(b => {
+                b.classList.remove('active');
+                b.classList.add('text-slate-600');
+            });
+            btn.classList.add('active');
+            btn.classList.remove('text-slate-600');
+            activeElectionType = btn.dataset.type;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('hero-search').value.toLowerCase().trim();
+            const state = document.getElementById('filter-state').value;
+            const party = document.getElementById('filter-party').value;
+            const cards = document.querySelectorAll('.candidate-card');
+            let visible = 0;
+
+            cards.forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                const cParty = card.dataset.party;
+                const cState = card.dataset.state;
+                const cType = card.dataset.type;
+
+                const matchSearch = !search || name.includes(search) || cParty.toLowerCase().includes(search);
+                const matchState = !state || cState === state;
+                const matchParty = !party || cParty === party;
+                const matchType = cType === activeElectionType;
+
+                if (matchSearch && matchState && matchParty && matchType) {
+                    card.style.display = '';
+                    visible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('result-count').textContent = `Showing ${visible} candidate${visible !== 1 ? 's' : ''}`;
+            document.getElementById('no-results').classList.toggle('hidden', visible > 0);
+        }
+
+        // Init
+        applyFilters();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+</body>
+
+</html>

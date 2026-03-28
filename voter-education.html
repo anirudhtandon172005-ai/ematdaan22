@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>eMATDAAN | Voter Education (SVEEP)</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary-fixed": "#dae2ff", "tertiary-container": "#024200", "primary-container": "#003380", "on-surface-variant": "#434651", "error": "#ba1a1a", "outline": "#747782", "on-background": "#191c1e", "outline-variant": "#c4c6d3", "secondary": "#a53d00", "on-surface": "#191c1e", "tertiary-fixed": "#8dfc75", "surface-container-high": "#e6e8eb", "on-tertiary-container": "#4cb73a", "surface-tint": "#385ba9", "tertiary": "#012900", "surface-container": "#eceef1", "secondary-container": "#f85f00", "surface-container-low": "#f2f4f7", "surface": "#f7f9fc", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "tertiary-fixed-dim": "#72de5c", "on-primary-container": "#7e9ff2", "primary-fixed-dim": "#b1c5ff", "on-secondary": "#ffffff", "surface-container-highest": "#e0e3e6", "primary": "#001f54", "surface-variant": "#e0e3e6", "background": "#f7f9fc", "secondary-fixed": "#ffdbcd" }, fontFamily: { "headline": ["Public Sans", "Noto Sans Devanagari", "sans-serif"], "body": ["Public Sans", "Noto Sans Devanagari", "sans-serif"] }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" } } } }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .devanagari {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 0.85em;
+        }
+
+        .sovereign-gradient {
+            background: linear-gradient(135deg, #001f54 0%, #003380 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface">
+    <div
+        class="bg-primary-container text-white py-2 px-8 flex justify-between items-center text-xs font-medium sticky top-0 z-[60]">
+        <div class="flex items-center gap-6"><span
+                class="bg-secondary-container text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">SVEEP</span><span
+                class="text-white/70">Systematic Voters' Education and Electoral Participation</span></div>
+        <div class="flex items-center gap-4"><button
+                class="flex items-center gap-1 hover:text-on-primary-container"><span
+                    class="material-symbols-outlined text-sm">language</span><span>ENGLISH</span></button></div>
+    </div>
+    <header class="bg-white shadow-lg sticky top-[36px] z-50">
+        <div class="flex justify-between items-center h-[72px] px-8 max-w-full mx-auto">
+            <a href="code.html" class="text-2xl font-bold text-[#003380] flex flex-col leading-none"><span
+                    class="tracking-tight text-xl font-extrabold">eMATDAAN</span><span
+                    class="text-[10px] font-normal uppercase tracking-[0.2em] opacity-70">Rashtriya Digital
+                    Portal</span></a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-slate-600 font-medium hover:text-[#003380]" href="code.html">Home</a><a
+                    class="text-slate-600 font-medium hover:text-[#003380]" href="code-2.html">Register</a>
+                <a class="text-[#003380] border-b-2 border-[#003380] pb-1 font-semibold"
+                    href="voter-education.html">Voter Education</a>
+                <a class="text-slate-600 font-medium hover:text-[#003380]" href="code-4.html">Results</a><a
+                    class="text-slate-600 font-medium hover:text-[#003380]" href="code-5.html">Help</a>
+            </nav>
+            <button class="bg-secondary-container text-white px-6 py-2 rounded-full font-bold text-sm shadow-md"
+                onclick="window.location.href='code-3.html'">Voter Login</button>
+        </div>
+    </header>
+
+    <section class="sovereign-gradient text-white py-20">
+        <div class="container mx-auto px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full mb-6 border border-white/20">
+                <span class="material-symbols-outlined text-sm">school</span><span
+                    class="text-[10px] font-bold uppercase tracking-widest">SVEEP Initiative</span></div>
+            <h1 class="text-4xl lg:text-5xl font-black tracking-tight mb-4">Voter Education<br /><span
+                    class="devanagari text-3xl font-bold opacity-80">मतदाता शिक्षा</span></h1>
+            <p class="text-lg text-primary-fixed-dim max-w-2xl mx-auto">Empowering every citizen with knowledge about
+                their democratic rights and responsibilities.</p>
+        </div>
+    </section>
+
+    <!-- Why Vote Section -->
+    <section class="py-20 container mx-auto px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-black text-primary tracking-tight">Why Your Vote Matters</h2>
+            <div class="devanagari font-bold opacity-60 text-xl mt-1">आपका मत क्यों मायने रखता है</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+                class="bg-surface-container-lowest p-8 rounded-xl shadow-sm text-center border-t-4 border-secondary-container hover:shadow-xl transition-all">
+                <div
+                    class="w-16 h-16 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary-container mx-auto mb-6">
+                    <span class="material-symbols-outlined text-4xl">groups</span></div>
+                <h3 class="text-xl font-bold text-primary mb-3">Representation</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Your vote ensures your voice is heard in the
+                    governance of India. Each vote shapes the policies that affect your daily life.</p>
+            </div>
+            <div
+                class="bg-surface-container-lowest p-8 rounded-xl shadow-sm text-center border-t-4 border-primary-container hover:shadow-xl transition-all">
+                <div
+                    class="w-16 h-16 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-container mx-auto mb-6">
+                    <span class="material-symbols-outlined text-4xl">balance</span></div>
+                <h3 class="text-xl font-bold text-primary mb-3">Accountability</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Voting holds elected officials accountable.
+                    It is the most powerful tool citizens have to demand better governance.</p>
+            </div>
+            <div
+                class="bg-surface-container-lowest p-8 rounded-xl shadow-sm text-center border-t-4 border-tertiary hover:shadow-xl transition-all">
+                <div
+                    class="w-16 h-16 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary mx-auto mb-6">
+                    <span class="material-symbols-outlined text-4xl">diversity_3</span></div>
+                <h3 class="text-xl font-bold text-primary mb-3">Equality</h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed">In a democracy, every citizen has an equal
+                    say — regardless of caste, gender, religion, or economic status. One person, one vote.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Vote Steps -->
+    <section class="py-20 bg-surface-container">
+        <div class="container mx-auto px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-primary tracking-tight">How to Vote on eMATDAAN</h2>
+                <div class="devanagari font-bold opacity-60 text-xl mt-1">ई-मतदान पर कैसे मतदान करें</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-sm text-center">
+                    <div
+                        class="w-14 h-14 rounded-full bg-secondary-container text-white flex items-center justify-center text-2xl font-black mx-auto mb-4">
+                        1</div>
+                    <h4 class="font-bold text-primary mb-2">Register & Verify</h4>
+                    <p class="text-sm text-on-surface-variant">Complete Form 6 and verify your identity with Aadhaar
+                        e-KYC.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm text-center">
+                    <div
+                        class="w-14 h-14 rounded-full bg-secondary-container text-white flex items-center justify-center text-2xl font-black mx-auto mb-4">
+                        2</div>
+                    <h4 class="font-bold text-primary mb-2">Login Securely</h4>
+                    <p class="text-sm text-on-surface-variant">Login with Aadhaar + OTP on polling day during the active
+                        window.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm text-center">
+                    <div
+                        class="w-14 h-14 rounded-full bg-secondary-container text-white flex items-center justify-center text-2xl font-black mx-auto mb-4">
+                        3</div>
+                    <h4 class="font-bold text-primary mb-2">Select & Confirm</h4>
+                    <p class="text-sm text-on-surface-variant">Browse the ballot, select your candidate, and confirm
+                        with biometric verification.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm text-center">
+                    <div
+                        class="w-14 h-14 rounded-full bg-secondary-container text-white flex items-center justify-center text-2xl font-black mx-auto mb-4">
+                        4</div>
+                    <h4 class="font-bold text-primary mb-2">Get Receipt</h4>
+                    <p class="text-sm text-on-surface-variant">Receive your encrypted digital receipt (VVPAT equivalent)
+                        in your portal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Know Your Rights -->
+    <section class="py-20 container mx-auto px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-black text-primary tracking-tight">Your Democratic Rights</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div class="bg-primary-fixed/30 p-8 rounded-xl border-l-4 border-primary-container">
+                <h4 class="font-bold text-primary mb-2 flex items-center gap-2"><span
+                        class="material-symbols-outlined text-sm">gavel</span> Right to Vote</h4>
+                <p class="text-sm text-on-surface-variant">Every Indian citizen 18+ has the right to vote (Article 326).
+                    No one can deny your right to cast your ballot.</p>
+            </div>
+            <div class="bg-primary-fixed/30 p-8 rounded-xl border-l-4 border-primary-container">
+                <h4 class="font-bold text-primary mb-2 flex items-center gap-2"><span
+                        class="material-symbols-outlined text-sm">visibility_off</span> Secret Ballot</h4>
+                <p class="text-sm text-on-surface-variant">Your vote is completely secret. No one — not even the
+                    Election Commission — can see who you voted for.</p>
+            </div>
+            <div class="bg-primary-fixed/30 p-8 rounded-xl border-l-4 border-primary-container">
+                <h4 class="font-bold text-primary mb-2 flex items-center gap-2"><span
+                        class="material-symbols-outlined text-sm">block</span> Right to NOTA</h4>
+                <p class="text-sm text-on-surface-variant">You can choose "None of the Above" (NOTA) if you're
+                    unsatisfied with all candidates.</p>
+            </div>
+            <div class="bg-primary-fixed/30 p-8 rounded-xl border-l-4 border-primary-container">
+                <h4 class="font-bold text-primary mb-2 flex items-center gap-2"><span
+                        class="material-symbols-outlined text-sm">report</span> Right to Complain</h4>
+                <p class="text-sm text-on-surface-variant">Report malpractice, voter suppression, or booth capture via
+                    the 1950 helpline or grievance portal.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-8 text-center">
+            <h2 class="text-4xl font-black tracking-tight mb-12">Educational Resources</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white/5 p-8 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl mb-4 text-secondary-container">menu_book</span>
+                    <h4 class="font-bold mb-2">Voter's Guide PDF</h4>
+                    <p class="text-xs text-primary-fixed-dim/60 mb-4">Complete guide to the electoral process in 22
+                        languages.</p>
+                    <button
+                        class="bg-white/10 px-6 py-2 rounded-full text-xs font-bold border border-white/20 hover:bg-white/20">Download</button>
+                </div>
+                <div class="bg-white/5 p-8 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl mb-4 text-tertiary-fixed">smart_display</span>
+                    <h4 class="font-bold mb-2">Video Tutorials</h4>
+                    <p class="text-xs text-primary-fixed-dim/60 mb-4">Step-by-step videos on registration and digital
+                        voting.</p>
+                    <button
+                        class="bg-white/10 px-6 py-2 rounded-full text-xs font-bold border border-white/20 hover:bg-white/20">Watch
+                        Now</button>
+                </div>
+                <div class="bg-white/5 p-8 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined text-3xl mb-4 text-on-primary-container">quiz</span>
+                    <h4 class="font-bold mb-2">Democracy Quiz</h4>
+                    <p class="text-xs text-primary-fixed-dim/60 mb-4">Test your knowledge about the Indian electoral
+                        system.</p>
+                    <button
+                        class="bg-white/10 px-6 py-2 rounded-full text-xs font-bold border border-white/20 hover:bg-white/20">Take
+                        Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#1A1A2E] text-white">
+        <div class="h-1.5 w-full flex">
+            <div class="w-1/3 bg-secondary"></div>
+            <div class="w-1/3 bg-white"></div>
+            <div class="w-1/3 bg-tertiary-fixed-dim"></div>
+        </div>
+        <div class="w-full py-16 px-12 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <div class="text-2xl font-bold text-white mb-6">eMATDAAN</div>
+                <p class="text-slate-400 text-sm leading-relaxed">The e-Matdaan portal is a flagship initiative of the
+                    Election Commission of India.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-xs">Voter Services</h4>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li><a class="hover:text-white" href="code-2.html">Register to Vote</a></li>
+                    <li><a class="hover:text-white" href="voter-status.html">Check Status</a></li>
+                    <li><a class="hover:text-white" href="electoral-search.html">Electoral Roll</a></li>
+                    <li><a class="hover:text-white" href="e-epic.html">Download e-EPIC</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-xs">Quick Links</h4>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li><a class="hover:text-white" href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a class="hover:text-white" href="terms.html">Terms of Service</a></li>
+                    <li><a class="hover:text-white" href="accessibility.html">Accessibility</a></li>
+                    <li><a class="hover:text-white" href="rti.html">RTI Dashboard</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-xs">Contact</h4>
+                <div class="space-y-4 text-sm text-slate-400">
+                    <div class="flex items-start gap-3"><span
+                            class="material-symbols-outlined text-slate-500">call</span><span>1950</span></div>
+                    <div class="flex items-start gap-3"><span
+                            class="material-symbols-outlined text-slate-500">mail</span><span>complaints@eci.gov.in</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/5 py-8 px-12 text-center">
+            <div class="text-xs text-slate-500">© 2025 Election Commission of India. All Rights Reserved.</div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+</body>
+
+</html>
